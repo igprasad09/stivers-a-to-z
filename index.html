@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Networking – The Story &amp; Animated Notes</title>
+<style>
+:root {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-2: #161f32;
+  --surface-3: #1b263b;
+  --tx: #f1f5f9;
+  --mu: #94a3b8;
+  --bd: #1e293b;
+  --bd-hi: #334155;
+  --c1: #38bdf8; --c1-soft: rgba(56,189,248,.13);
+  --c2: #34d399; --c2-soft: rgba(52,211,153,.13);
+  --c3: #fbbf24; --c3-soft: rgba(251,191,36,.13);
+  --c4: #a78bfa; --c4-soft: rgba(167,139,250,.13);
+  --ok: #34d399; --ok-bg: rgba(52,211,153,.14);
+  --info: #38bdf8; --info-bg: rgba(56,189,248,.14);
+  --warn: #fbbf24; --warn-bg: rgba(251,191,36,.15);
+  --bad: #f87171; --bad-bg: rgba(248,113,113,.15);
+  --tag: #22d3ee; --tag-bg: rgba(34,211,238,.15);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 122px; background: var(--bg); }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 15% 0%, rgba(56,189,248,.07), transparent 40%),
+              radial-gradient(circle at 85% 15%, rgba(167,139,250,.06), transparent 42%),
+              var(--bg);
+  color: var(--tx);
+  font: 15.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero */
+.hero {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 18px 16px;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--c1);
+  background: var(--c1-soft);
+  border: 1px solid rgba(56,189,248,.3);
+  padding: 4px 11px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  letter-spacing: -0.025em;
+  background: linear-gradient(95deg, #f8fafc 10%, #38bdf8 55%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  margin: 0;
+  color: var(--mu);
+  max-width: 74ch;
+  font-size: .96rem;
+}
+
+/* Sticky Story Nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 13, 22, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+}
+.topbar-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.act-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.act-pills::-webkit-scrollbar { display: none; }
+.act-pills a {
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--tx);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  padding: 5px 11px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: .18s;
+}
+.act-pills a:hover {
+  border-color: var(--lc);
+  color: var(--lc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lc) 25%, transparent);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lc); box-shadow: 0 0 8px var(--lc); }
+
+.tools-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1 1 280px;
+  justify-content: flex-end;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 160px;
+  max-width: 260px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 6px 11px 6px 31px;
+  border-radius: 99px;
+  border: 1px solid var(--bd-hi);
+  background: var(--surface);
+  color: var(--tx);
+  font-size: .84rem;
+  outline: none;
+  transition: border-color .15s;
+}
+.search-wrap input:focus { border-color: var(--c1); }
+.search-wrap span {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .8rem;
+  color: var(--mu);
+  pointer-events: none;
+}
+.prog-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  padding: 5px 11px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.prog-bar {
+  width: 66px;
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  transition: width .3s ease;
+}
+.prog-txt { font-size: .78rem; font-weight: 700; color: var(--c2); }
+
+/* Main */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 18px 80px;
+}
+.act-banner {
+  margin: 34px 0 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lc) 12%, var(--surface)), var(--surface));
+  border: 1px solid var(--bd);
+  border-left: 5px solid var(--lc);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.act-banner h2 { margin: 0; font-size: 1.2rem; color: var(--lc); letter-spacing: -0.01em; }
+.act-banner p { margin: 2px 0 0; font-size: .86rem; color: var(--mu); }
+.act-badge {
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--lc);
+  background: color-mix(in srgb, var(--lc) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lc) 35%, transparent);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Chapter Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-top: 3px solid var(--c);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  position: relative;
+}
+.card.hidden { display: none; }
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.ch-num {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+}
+.card-title-wrap h3 {
+  margin: 0 0 6px;
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+}
+.ts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ts a {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--mu);
+  background: var(--surface-2);
+  border: 1px solid var(--bd-hi);
+  border-radius: 7px;
+  padding: 2px 8px;
+  text-decoration: none;
+  transition: .15s;
+}
+.ts a:hover { color: var(--c); border-color: var(--c); }
+
+.master-btn {
+  border: 1px solid var(--bd-hi);
+  background: var(--surface-2);
+  color: var(--mu);
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .18s;
+}
+.master-btn:hover { border-color: var(--c); color: var(--tx); }
+.master-btn.done {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: rgba(52,211,153,.45);
+}
+
+/* Story Arc Strip: Problem -> Breakthrough */
+.story-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.story-box {
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: .89rem;
+  border: 1px solid var(--bd);
+}
+.story-box.prob {
+  background: linear-gradient(135deg, rgba(248,113,113,.09), rgba(17,24,39,.6));
+  border-color: rgba(248,113,113,.28);
+}
+.story-box.sol {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 11%, transparent), rgba(17,24,39,.6));
+  border-color: color-mix(in srgb, var(--c) 32%, transparent);
+}
+.story-box strong {
+  display: block;
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+.story-box.prob strong { color: var(--bad); }
+.story-box.sol strong { color: var(--c); }
+.analogy-line {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(148,163,184,.2);
+  font-size: .83rem;
+  color: var(--mu);
+}
+.analogy-line b { color: var(--tx); }
+
+/* SVG Stage */
+.stage-wrap {
+  background: radial-gradient(circle at 50% 45%, #111b2e 0%, #090e19 100%);
+  border: 1px solid var(--bd-hi);
+  border-radius: 14px;
+  padding: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 28px rgba(0,0,0,.5);
+}
+svg.stage { width: 100%; height: auto; display: block; }
+.wire-base {
+  stroke: #263449;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke .25s;
+}
+.wire-base.dashed { stroke-dasharray: 7 5; }
+.wire-base.dead { stroke: #ef4444; stroke-dasharray: 5 5; opacity: .55; }
+.wire-energy {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 12 10;
+  animation: wireFlow .55s linear infinite;
+}
+@keyframes wireFlow { to { stroke-dashoffset: -22; } }
+
+.nd .g {
+  fill: #131d31;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill .22s, stroke .22s, filter .22s;
+}
+.nd .l { fill: none; stroke: var(--c); stroke-width: 1.9; stroke-linecap: round; transition: stroke .22s; }
+.nd.on .g {
+  fill: color-mix(in srgb, var(--c) 30%, #131d31);
+  stroke: #fff;
+  filter: drop-shadow(0 0 10px var(--c));
+}
+.nd.on .l { stroke: #fff; }
+.nd text {
+  fill: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.nd tspan.sub {
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.nd.box.on rect { fill: color-mix(in srgb, var(--c) 35%, #131d31); stroke: #fff; }
+
+.zone-rect {
+  fill: color-mix(in srgb, var(--zc) 11%, transparent);
+  stroke: var(--zc);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.zone-lbl { fill: var(--zc); font-size: 10.5px; font-weight: 800; }
+.badge-pill rect { rx: 6; }
+.badge-pill text {
+  font-size: 9.5px;
+  font-weight: 800;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: ui-monospace, monospace;
+}
+
+/* Caption Bar */
+.cap-box {
+  background: color-mix(in srgb, var(--c) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--bd));
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: .92rem;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.cap-step {
+  flex: none;
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--c);
+  color: #090d16;
+  font-family: ui-monospace, monospace;
+}
+
+/* Playback Controls */
+.ctrl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  border-radius: 11px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+.ctrl-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ctrl-btns button, .ctrl-btns select {
+  border: 1px solid var(--bd-hi);
+  background: var(--surface);
+  color: var(--tx);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .15s;
+}
+.ctrl-btns button:hover, .ctrl-btns select:hover { border-color: var(--c); color: var(--c); }
+.ctrl-btns button.primary {
+  background: var(--c);
+  color: #090d16;
+  border-color: var(--c);
+}
+.ctrl-btns button.primary:hover { filter: brightness(1.1); color: #090d16; }
+.ctrl-btns button.loop-on {
+  background: var(--info-bg);
+  color: var(--c1);
+  border-color: var(--c1);
+}
+.step-dots { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.step-dot {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 99px;
+  border: 1px solid var(--bd-hi);
+  background: var(--surface);
+  color: var(--mu);
+  font-size: .74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .15s;
+}
+.step-dot.active { background: var(--c); color: #090d16; border-color: var(--c); }
+.step-dot:hover:not(.active) { border-color: var(--c); color: var(--c); }
+
+/* Live Inspector & Dynamic Table */
+.inspector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.inspector[hidden] { display: none; }
+.panel {
+  background: #0c1220;
+  border: 1px solid var(--bd);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+.panel-title {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mu);
+  margin: 0 0 8px;
+}
+.layer-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; align-items: stretch; }
+.layer-group:last-child { margin-bottom: 0; }
+.lg-tag {
+  font-size: .66rem;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--mu);
+  border: 1px solid var(--bd-hi);
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+}
+.chip {
+  border: 1px solid var(--bd-hi);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.chip small {
+  font-size: .63rem;
+  color: var(--mu);
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip code {
+  font-size: .79rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.chip.st-new { border-color: var(--ok); background: var(--ok-bg); }
+.chip.st-chg { border-color: var(--warn); background: var(--warn-bg); }
+.chip.st-tag { border-color: var(--tag); background: var(--tag-bg); }
+.chip.st-bad { border-color: var(--bad); background: var(--bad-bg); }
+.chip.st-lock { border-color: var(--info); background: var(--info-bg); }
+.tag-mini {
+  font-size: .56rem;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 900;
+  color: #090d16;
+  background: var(--mu);
+}
+.chip.st-new .tag-mini { background: var(--ok); }
+.chip.st-chg .tag-mini { background: var(--warn); }
+.chip.st-tag .tag-mini { background: var(--tag); }
+.chip.st-bad .tag-mini { background: var(--bad); color: #fff; }
+.chip.st-lock .tag-mini { background: var(--info); }
+
+.dyn-tbl { width: 100%; border-collapse: collapse; font-size: .79rem; }
+.dyn-tbl th, .dyn-tbl td { border: 1px solid var(--bd); padding: 5px 8px; text-align: left; }
+.dyn-tbl th { background: var(--surface-2); font-size: .7rem; text-transform: uppercase; color: var(--mu); }
+.dyn-tbl td { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.dyn-tbl tr.r-new { background: var(--ok-bg); }
+.dyn-tbl tr.r-match { background: var(--info-bg); }
+.dyn-tbl tr.r-deny { background: var(--bad-bg); }
+.dyn-tbl tr.r-warn { background: var(--warn-bg); }
+.dyn-tbl tr.r-dim { opacity: .58; }
+.st-pill {
+  display: inline-block;
+  font-size: .62rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  margin-left: 5px;
+  font-family: system-ui, sans-serif;
+  color: #090d16;
+}
+.st-pill.new { background: var(--ok); }
+.st-pill.match { background: var(--info); }
+.st-pill.deny { background: var(--bad); color: #fff; }
+.st-pill.warn { background: var(--warn); }
+
+/* Takeaway + Under the Hood */
+.takeaway-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tk-box {
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--c);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: .87rem;
+}
+.tk-box strong {
+  display: block;
+  font-size: .73rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--c);
+  margin-bottom: 3px;
+}
+
+/* Deep Dive Accordion */
+details.deep {
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: #0c1220;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+details.deep summary {
+  padding: 9px 13px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-2);
+  color: var(--tx);
+}
+details.deep summary::-webkit-details-marker { display: none; }
+details.deep summary::after { content: "▾"; color: var(--c); transition: transform .2s; }
+details.deep[open] summary::after { transform: rotate(180deg); }
+.deep-body { padding: 12px; overflow-x: auto; }
+.deep-body table { width: 100%; border-collapse: collapse; font-size: .81rem; }
+.deep-body th, .deep-body td { border: 1px solid var(--bd); padding: 6px 9px; text-align: left; }
+.deep-body th { background: var(--surface-2); color: var(--c); }
+
+/* Cliffhanger Bridge */
+.bridge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(251,191,36,.08), rgba(56,189,248,.07));
+  border: 1px dashed var(--bd-hi);
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: .86rem;
+}
+.bridge-bar span b { color: var(--warn); }
+.next-btn {
+  flex: none;
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  color: var(--c);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .15s;
+}
+.next-btn:hover { background: var(--c); color: #090d16; }
+
+/* Grand Finale Box */
+.finale-box {
+  background: linear-gradient(135deg, rgba(56,189,248,.12), rgba(52,211,153,.1), rgba(251,191,36,.1), rgba(167,139,250,.14));
+  border: 1px solid rgba(167,139,250,.45);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: .88rem;
+}
+.finale-box h4 { margin: 0 0 6px; color: var(--c4); font-size: 1rem; }
+.finale-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.finale-chip {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--bd-hi);
+}
+
+.empty-search {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--mu);
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 14px; }
+  .ctrl-bar { flex-direction: column; align-items: stretch; }
+  .ctrl-btns { justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-kicker">📖 25-Chapter Interactive Story · Permanent Dark Mode</div>
+  <h1>Computer Networking – The Story &amp; Animated Notes</h1>
+  <p>Follow the complete evolution of computer networks from raw electrical bits on copper wires to stateful firewalls protecting global web apps. Every chapter solves a problem exposed by the previous one — watch 60fps glowing data capsules travel across every wire, inspect live headers &amp; tables, and master all 4 layers effortlessly.</p>
+</header>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="act-pills" aria-label="Act navigation">
+      <a href="#act1" style="--lc:var(--c1)"><span class="dot"></span>Act I · Physical</a>
+      <a href="#act2" style="--lc:var(--c2)"><span class="dot"></span>Act II · Data Link</a>
+      <a href="#act3" style="--lc:var(--c3)"><span class="dot"></span>Act III · Network</a>
+      <a href="#act4" style="--lc:var(--c4)"><span class="dot"></span>Act IV · Transport</a>
+    </nav>
+    <div class="tools-right">
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input id="searchInput" type="search" placeholder="Search chapter, protocol, port..." aria-label="Filter chapters">
+      </div>
+      <div class="prog-wrap" title="Chapters marked understood">
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        <span class="prog-txt" id="progTxt">0 / 25</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="app"></main>
+<div class="empty-search" id="emptySearch">No chapters match your filter. Try <b>Fiber</b>, <b>VLAN</b>, <b>ARP</b>, <b>NAT</b>, or <b>TCP</b>.</div>
+
+<script>
+const VIDEO_URL = "https://www.youtube.com/watch?v=ejzVUectnc4";
+const NS = "http://www.w3.org/2000/svg";
+
+const ACTS = [
+  null,
+  { id: "act1", tag: "Act I · Layer 1", name: "Layer 1 · Physical — Moving Raw Bits Across the Physical World", sub: "From 4-layer blueprints to copper wires, glass fiber light beams, and Wi-Fi radio waves.", color: "var(--c1)", hex: "#38bdf8" },
+  { id: "act2", tag: "Act II · Layer 2", name: "Layer 2 · Data Link — Building & Taming Local Networks", sub: "Switches, MAC tables, VLANs, Trunks, Broadcast Storms, STP failover & LACP bundles.", color: "var(--c2)", hex: "#34d399" },
+  { id: "act3", tag: "Act III · Layer 3", name: "Layer 3 · Network — Navigating Across the Whole World", sub: "IP addressing, Subnet Masks, ARP, Routers, Routing Tables, DHCP, DNS, Private IPs & NAT.", color: "var(--c3)", hex: "#fbbf24" },
+  { id: "act4", tag: "Act IV · Layer 4", name: "Layer 4 · Transport — Reaching Apps Safely & Reliably", sub: "Ports, TCP vs UDP reliability, Access Control Lists (ACLs) & Stateful Firewalls.", color: "var(--c4)", hex: "#a78bfa" }
+];
+
+const fmtTime = s => String((s / 60) | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+const tbl = (h, r) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+const CHAPTERS = [
+  // ===================== ACT I: LAYER 1 PHYSICAL =====================
+  {
+    id: 1, L: 1, ts: [0, 31],
+    t: "MAC address & the 4 layers",
+    prob: "Trying to send data across computers as one giant tangled task would break everything whenever a cable or app changes.",
+    sol: "Split networking into 4 clean layers (each with one job) and burn a permanent 48-bit MAC address into every network card.",
+    ana: "IP is your postal address (changes when you move); MAC is the fixed serial number stamped on your device.",
+    k: "Encapsulation wraps data downward: Data → Segment (Ports) → Packet (IP) → Frame (MAC) → Raw Bits.",
+    m: "Each layer adds its own header on the way down (encapsulation) and strips it on the way up. Layer 1 moves bits, Layer 2 uses MACs inside a LAN, Layer 3 uses IPs between networks, and Layer 4 uses Ports to pick the app.",
+    bridge: "Great blueprint — now how do we physically move 1s and 0s from one PC to another?",
+    deep: tbl(
+      ["Layer", "PDU", "Addressing", "Key Devices", "Main Job"],
+      [
+        ["4 · Transport", "Segment / Datagram", "Ports (0–65535)", "Hosts, Firewalls", "Pick the right app & reliability (TCP/UDP)"],
+        ["3 · Network", "Packet", "IP (IPv4 / IPv6)", "Routers", "Route across different networks globally"],
+        ["2 · Data Link", "Frame", "MAC (48-bit Hex)", "Switches, APs", "Deliver frames inside one local LAN"],
+        ["1 · Physical", "Raw Bits (1s & 0s)", "None", "Copper, Fiber, Wi-Fi", "Move signals over wire, glass, or air"]
+      ]
+    ),
+    nodes: [
+      { label: "L4 Transport", sub: "Ports :443", x: 95, y: 122, type: "box" },
+      { label: "L3 Network", sub: "IP Packet", x: 258, y: 122, type: "box" },
+      { label: "L2 Data Link", sub: "MAC Frame", x: 422, y: 122, type: "box" },
+      { label: "L1 Physical", sub: "Raw Bits", x: 585, y: 122, type: "box" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 2, b: 3 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "SEGMENT", ptype: "norm",
+        cap: "L4 Transport wraps app data with Source & Destination Ports (:443) to create a Segment.",
+        headers: [{ layer: "L4", chips: [{ k: "Dst Port", v: "443 (HTTPS)", st: "new" }, { k: "Data", v: "HTTP GET" }] }],
+        table: { title: "4-Layer Encapsulation", cols: ["Layer", "PDU", "Header"], rows: [
+          { cells: ["L4 Transport", "Segment", "Ports"], st: "match", badge: "ACTIVE" },
+          { cells: ["L3 Network", "Packet", "IP"], st: "dim" },
+          { cells: ["L2 Data Link", "Frame", "MAC"], st: "dim" },
+          { cells: ["L1 Physical", "Bits", "Signals"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "PACKET", ptype: "norm",
+        cap: "L3 Network wraps the Segment with Source & Destination IP addresses to form a Packet.",
+        headers: [
+          { layer: "L3", chips: [{ k: "Src IP", v: "192.168.1.10", st: "new" }, { k: "Dst IP", v: "203.0.113.10", st: "new" }] },
+          { layer: "L4", chips: [{ k: "Port", v: "443" }] }
+        ],
+        table: { title: "4-Layer Encapsulation", cols: ["Layer", "PDU", "Header"], rows: [
+          { cells: ["L4 Transport", "Segment", "Ports"], st: "dim" },
+          { cells: ["L3 Network", "Packet", "IP"], st: "match", badge: "ACTIVE" },
+          { cells: ["L2 Data Link", "Frame", "MAC"], st: "dim" },
+          { cells: ["L1 Physical", "Bits", "Signals"], st: "dim" }
+        ]}
+      },
+      {
+        from: 2, to: 3, pill: "FRAME", ptype: "tag",
+        cap: "L2 Data Link wraps the Packet with 48-bit hardware MAC addresses (3C:22:E4 → D8:BB:7E).",
+        headers: [
+          { layer: "L2", chips: [{ k: "Src MAC", v: "3C:22:E4", st: "new" }, { k: "Dst MAC", v: "D8:BB:7E", st: "new" }] },
+          { layer: "L3", chips: [{ k: "IP", v: "192.168.1.10 → 203.0.113.10" }] }
+        ],
+        table: { title: "4-Layer Encapsulation", cols: ["Layer", "PDU", "Header"], rows: [
+          { cells: ["L4 Transport", "Segment", "Ports"], st: "dim" },
+          { cells: ["L3 Network", "Packet", "IP"], st: "dim" },
+          { cells: ["L2 Data Link", "Frame", "MAC"], st: "match", badge: "ACTIVE" },
+          { cells: ["L1 Physical", "Bits", "Signals"], st: "dim" }
+        ]}
+      },
+      {
+        from: 3, to: 3, pill: "10110101", ptype: "ok",
+        cap: "L1 Physical turns the entire Frame into raw 1s and 0s ready to travel over copper, fiber, or air!",
+        headers: [{ layer: "L1", chips: [{ k: "Bit Stream", v: "10110101 00101100...", st: "new" }] }],
+        table: { title: "4-Layer Encapsulation", cols: ["Layer", "PDU", "Header"], rows: [
+          { cells: ["L4 Transport", "Segment", "Ports"], st: "dim" },
+          { cells: ["L3 Network", "Packet", "IP"], st: "dim" },
+          { cells: ["L2 Data Link", "Frame", "MAC"], st: "dim" },
+          { cells: ["L1 Physical", "Bits", "Signals"], st: "new", badge: "SENT" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 2, L: 1, ts: [72], fx: "ethernet",
+    t: "Ethernet (copper) cables",
+    prob: "Computers need a physical road to carry raw electrical bits across a room.",
+    sol: "Twisted-pair copper cables (Cat5e/Cat6 with RJ45 plugs) carry bits as voltage pulses in Full Duplex (simultaneous send & receive).",
+    ana: "A two-lane highway where cars (bits) drive in both directions at once without colliding.",
+    k: "Copper is cheap, fast, and reliable — but limited to ~100 meters before signal loss.",
+    m: "Twisting copper pairs cancels outside electromagnetic interference. Dedicated TX and RX pairs allow full-duplex 2-way communication simultaneously.",
+    bridge: "Copper is cheap and reliable, BUT after ~100 meters the electrical signal weakens, slows down, and suffers electromagnetic interference!",
+    deep: tbl(
+      ["Cable Type", "Max Speed", "Max Distance", "EMI Immunity"],
+      [
+        ["Cat5e Copper", "1 Gbps", "100 m", "Low (twisted pairs)"],
+        ["Cat6 Copper", "1–10 Gbps (10G ≤55m)", "100 m", "Moderate"],
+        ["Cat6a Copper", "10 Gbps", "100 m", "Shielded / Better"],
+        ["Fiber Optic", "10–400+ Gbps", "10–100+ km", "100% Immune"]
+      ]
+    ),
+    nodes: [
+      { label: "PC", sub: "RJ45 NIC", x: 110, y: 122, type: "pc" },
+      { label: "Switch", sub: "Port 1", x: 570, y: 122, type: "sw" }
+    ],
+    links: [
+      { a: 0, b: 1, off: -22, label: "TX Copper Pair (1 0 1 1)" },
+      { a: 1, b: 0, off: 22, label: "RX Copper Pair (Full Duplex)" }
+    ],
+    steps: [
+      {
+        from: 0, to: 1, off: -22, pill: "TX: 10110", ptype: "norm",
+        cap: "PC pushes electrical voltage pulses (10110) down the twisted TX copper pair.",
+        headers: [{ layer: "L1 Copper", chips: [{ k: "Cable", v: "Cat6 Twisted Pair" }, { k: "Signal", v: "Voltage Pulses", st: "new" }] }],
+        table: { title: "Ethernet Link Status", cols: ["Metric", "Value"], rows: [
+          { cells: ["Duplex", "TX Active (1 Gbps)"], st: "match", badge: "TX" },
+          { cells: ["Distance", "30 m (≤ 100 m OK)"], st: "new" }
+        ]}
+      },
+      {
+        from: 0, to: 1, off: -22, pill: "1011", ptype: "norm",
+        extraTravel: [{ from: 1, to: 0, off: 22, pill: "0101", ptype: "ok" }],
+        cap: "Full Duplex in action! PC transmits on TX while Switch simultaneously replies on RX — zero collisions!",
+        headers: [{ layer: "L1 Copper", chips: [{ k: "Mode", v: "Full Duplex (2-Way)", st: "new" }, { k: "Collisions", v: "Zero ✓" }] }],
+        table: { title: "Ethernet Link Status", cols: ["Metric", "Value"], rows: [
+          { cells: ["Duplex", "TX + RX Simultaneous"], st: "new", badge: "FULL DUPLEX" },
+          { cells: ["Distance", "30 m (≤ 100 m OK)"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 1, off: -22, pill: ">100m FADE", ptype: "bad",
+        cap: "Past 100 meters, electrical resistance weakens (attenuates) the copper signal until bits become unreadable!",
+        headers: [{ layer: "L1 Limit", chips: [{ k: "Length", v: "145 m (> 100 m)", st: "bad" }, { k: "Issue", v: "Attenuation + EMI", st: "bad" }] }],
+        table: { title: "Ethernet Link Status", cols: ["Metric", "Value"], rows: [
+          { cells: ["Distance", "145 m (Too Far!)"], st: "deny", badge: "FAIL" },
+          { cells: ["Next Solution", "Switch to Fiber Optic"], st: "warn" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 3, L: 1, ts: [92], fx: "fiber",
+    t: "Fiber optic cables",
+    prob: "Copper cables fade after 100m, cap out on long-distance speed, and get disrupted by electrical noise across buildings, cities, and oceans.",
+    sol: "Hair-thin glass strands carry bits as pulses of light (Total Internal Reflection) at blistering speeds over kilometers with zero electrical interference.",
+    ana: "Shining a laser down a mirrored tunnel — light bounces cleanly for miles at near light-speed.",
+    k: "Fiber = long distance, ultra-high speed, and 100% immune to electromagnetic interference.",
+    m: "A laser (Single-mode, up to 100+ km) or LED (Multi-mode, ~550 m) pulses light into the glass core. Light bounces zig-zag off the cladding without escaping.",
+    bridge: "Fiber solves distance and speed, BUT you cannot plug a fragile glass cable into your phone while walking around!",
+    deep: tbl(
+      ["Fiber Type", "Light Source", "Core Width", "Max Reach", "Best Use"],
+      [
+        ["Single-mode (SMF)", "Laser", "9 µm (thin)", "10 – 100+ km", "ISPs, cities, undersea cables"],
+        ["Multi-mode (MMF)", "LED / VCSEL", "50 µm (wider)", "300 – 550 m", "Inside data centers & campuses"]
+      ]
+    ),
+    nodes: [
+      { label: "Laser TX", sub: "Bits → Light", x: 92, y: 122, type: "pc" },
+      { label: "Glass Core", sub: "Total Reflection", x: 340, y: 122, type: "box" },
+      { label: "Photo RX", sub: "Light → Bits", x: 588, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "LIGHT 101", ptype: "tag", fxState: { beam: true },
+        cap: "Laser transmitter turns 1s and 0s into bright light pulses entering the glass fiber core.",
+        headers: [{ layer: "L1 Fiber", chips: [{ k: "Signal", v: "Laser Light Pulses", st: "tag" }, { k: "EMI Noise", v: "0% (Immune)", st: "new" }] }],
+        table: { title: "Fiber Link Metrics", cols: ["Property", "Value"], rows: [
+          { cells: ["Mode", "Single-mode Laser"], st: "match", badge: "100G+" },
+          { cells: ["Reach", "40 km (Zero Noise)"], st: "new" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "101 → BITS", ptype: "ok", fxState: { beam: true },
+        cap: "Light zigzags cleanly along the glass core via Total Internal Reflection and converts back to bits at the receiver!",
+        headers: [{ layer: "L1 Fiber", chips: [{ k: "Physics", v: "Total Internal Reflection", st: "new" }, { k: "Loss", v: "Ultra-Low ✓" }] }],
+        table: { title: "Fiber Link Metrics", cols: ["Property", "Value"], rows: [
+          { cells: ["Mode", "Single-mode Laser"], st: "new", badge: "DELIVERED" },
+          { cells: ["Reach", "40 km (Zero Noise)"], st: "dim" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 4, L: 1, ts: [122], fx: "wifi",
+    t: "Wi-Fi",
+    prob: "Cables physically chain laptops and phones to walls — impossible for mobile devices!",
+    sol: "Radio waves carry bits wirelessly through the air (2.4 GHz for longer range, 5 GHz for faster speed) using CSMA/CA and WPA2/WPA3 encryption.",
+    ana: "Talking across a room — convenient with no strings attached, but everyone shares the same air.",
+    k: "Wi-Fi = wireless freedom, but shared airwaves require listen-before-talk (CSMA/CA) and encryption (WPA3).",
+    m: "Because air is shared, devices listen first (CSMA/CA) to avoid collisions. 2.4 GHz penetrates walls better; 5 GHz offers higher speed and less crowding.",
+    bridge: "Now bits travel over copper, light, and air — but how do 4+ devices in one office talk without wiring every PC directly to every other PC?",
+    deep: tbl(
+      ["Wi-Fi Band", "Wall Penetration / Range", "Speed", "Crowding / Interference"],
+      [
+        ["2.4 GHz", "Best (reaches farthest)", "Slower (~50–150 Mbps)", "High (Bluetooth, microwaves, neighbors)"],
+        ["5 GHz", "Medium", "Fast (~300–1200 Mbps)", "Low (many clean channels)"],
+        ["6 GHz (Wi-Fi 6E/7)", "Short", "Fastest (Multi-Gbps)", "Very Low"]
+      ]
+    ),
+    nodes: [
+      { label: "Phone", sub: "Wi-Fi Client", x: 130, y: 126, type: "ph" },
+      { label: "Wi-Fi Router", sub: "5 GHz · WPA3", x: 550, y: 126, type: "rt" }
+    ],
+    links: [{ a: 0, b: 1, dashed: true, label: "5 GHz Radio Channel (Shared Air)" }],
+    steps: [
+      {
+        from: 0, to: 0, pill: "CSMA/CA", ptype: "tag", fxState: { wave: "left" },
+        cap: "Phone listens to the radio channel first (CSMA/CA) to confirm nobody else is transmitting.",
+        headers: [{ layer: "L1/L2 Wi-Fi", chips: [{ k: "Access", v: "CSMA/CA (Listen First)", st: "tag" }, { k: "Air", v: "Clear ✓", st: "new" }] }],
+        table: { title: "Radio Channel", cols: ["Band", "Status"], rows: [
+          { cells: ["5 GHz Ch 36", "Clear — Ready to TX"], st: "match", badge: "READY" },
+          { cells: ["Security", "WPA3-AES Encrypted"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 1, pill: "WPA3 RADIO", ptype: "norm", fxState: { wave: "left" },
+        cap: "Encrypted radio waves carry the wireless frame cleanly through the air to the Router.",
+        headers: [{ layer: "L1/L2 Wi-Fi", chips: [{ k: "Encryption", v: "WPA3 ✓", st: "new" }, { k: "SSID", v: "Office-5G" }] }],
+        table: { title: "Radio Channel", cols: ["Band", "Status"], rows: [
+          { cells: ["5 GHz Ch 36", "Transmitting Frame"], st: "match", badge: "TX" },
+          { cells: ["Security", "WPA3-AES Encrypted"], st: "new" }
+        ]}
+      },
+      {
+        from: 1, to: 0, pill: "WIFI ACK", ptype: "ok", fxState: { wave: "right" },
+        cap: "Router receives the radio frame and beams back an acknowledgement!",
+        headers: [{ layer: "L2 Wi-Fi", chips: [{ k: "Status", v: "Acknowledged ✓", st: "new" }] }],
+        table: { title: "Radio Channel", cols: ["Band", "Status"], rows: [
+          { cells: ["5 GHz Ch 36", "Reply Received"], st: "new", badge: "ACK" },
+          { cells: ["Security", "WPA3-AES Encrypted"], st: "dim" }
+        ]}
+      }
+    ]
+  },
+
+  // ===================== ACT II: LAYER 2 DATA LINK =====================
+  {
+    id: 5, L: 2, ts: [161, 173, 221],
+    t: "Switches, frames & the MAC address table",
+    prob: "Wiring every PC directly to every other PC creates a nightmare of cables, and shouting to everyone wastes bandwidth.",
+    sol: "A Switch connects all LAN devices, wraps bits into Frames (Dst/Src MAC), and auto-learns which MAC lives on which port in a live MAC (CAM) table.",
+    ana: "A smart mailroom clerk who learns every employee's desk number the first time they send a letter.",
+    k: "Unknown Destination MAC → Flood all other ports. Known Destination MAC → Forward ONLY to that exact port.",
+    m: "On every incoming frame, the switch learns (Source MAC → Ingress Port). Then it looks up Destination MAC: miss = flood, hit = unicast to that single port.",
+    bridge: "What if we sometimes want to reach one device, sometimes everyone, and sometimes just a select team?",
+    deep: tbl(
+      ["Switch Action", "When It Happens", "Ports Used"],
+      [
+        ["Learn", "Every incoming frame", "Records Src MAC + Incoming Port in CAM table"],
+        ["Flood", "Dst MAC unknown OR Broadcast", "All ports EXCEPT the incoming port"],
+        ["Forward", "Dst MAC found in CAM table", "ONLY the single matching destination port"]
+      ]
+    ),
+    nodes: [
+      { label: "Switch", sub: "P1 · P2 · P3 · P4", x: 340, y: 52, type: "sw" },
+      { label: "PC A (P1)", sub: "3C:22:E4", x: 95, y: 192, type: "pc" },
+      { label: "PC B (P2)", sub: "D8:BB:7E", x: 258, y: 192, type: "pc" },
+      { label: "PC C (P3)", sub: "70:2C:B6", x: 422, y: 192, type: "pc" },
+      { label: "PC D (P4)", sub: "A4:5E:09", x: 585, y: 192, type: "pc" }
+    ],
+    links: [{ a: 1, b: 0 }, { a: 2, b: 0 }, { a: 3, b: 0 }, { a: 4, b: 0 }],
+    steps: [
+      {
+        from: 1, to: 0, pill: "A → B", ptype: "norm",
+        cap: "PC A sends a frame to PC B on Port 1. Switch immediately learns: 3C:22:E4 is on Port 1!",
+        headers: [{ layer: "L2 Frame", chips: [{ k: "Src MAC", v: "3C:22:E4 (A)", st: "new" }, { k: "Dst MAC", v: "D8:BB:7E (B)" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "new", badge: "+ LEARNED" }
+        ]}
+      },
+      {
+        from: 0, to: [2, 3, 4], pill: "FLOOD", ptype: "bcast",
+        cap: "D8:BB:7E is unknown → Switch floods Ports 2, 3 & 4 in parallel! C & D ignore it; PC B accepts it.",
+        headers: [{ layer: "Switch Lookup", chips: [{ k: "Dst D8:BB:7E", v: "MISS → Flood P2, P3, P4", st: "chg" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "dim" }
+        ]}
+      },
+      {
+        from: 2, to: 0, pill: "B → A", ptype: "ok",
+        cap: "PC B replies on Port 2. Switch reads Src MAC and learns: D8:BB:7E is on Port 2!",
+        headers: [{ layer: "L2 Frame", chips: [{ k: "Src MAC", v: "D8:BB:7E (B)", st: "new" }, { k: "Dst MAC", v: "3C:22:E4 (A)" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "dim" },
+          { cells: ["D8:BB:7E (PC B)", "Port 2"], st: "new", badge: "+ LEARNED" }
+        ]}
+      },
+      {
+        from: 0, to: 1, pill: "HIT → P1", ptype: "ok",
+        cap: "Table HIT for 3C:22:E4 → Port 1! Switch forwards directly to PC A only.",
+        headers: [{ layer: "Switch Lookup", chips: [{ k: "Dst 3C:22:E4", v: "HIT → Port 1", st: "lock" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "match", badge: "✓ HIT" },
+          { cells: ["D8:BB:7E (PC B)", "Port 2"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 0, pill: "A → B", ptype: "norm",
+        cap: "Next time PC A sends to PC B, both MACs are already in the table!",
+        headers: [{ layer: "L2 Frame", chips: [{ k: "Src MAC", v: "3C:22:E4" }, { k: "Dst MAC", v: "D8:BB:7E" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "dim" },
+          { cells: ["D8:BB:7E (PC B)", "Port 2"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "DIRECT → P2", ptype: "ok",
+        cap: "Table HIT for D8:BB:7E → Port 2! Delivered straight to PC B — C & D never see a single bit.",
+        headers: [{ layer: "Switch Lookup", chips: [{ k: "Dst D8:BB:7E", v: "HIT → Port 2 only", st: "lock" }] }],
+        table: { title: "Switch MAC (CAM) Table", cols: ["MAC Address", "Port"], rows: [
+          { cells: ["3C:22:E4 (PC A)", "Port 1"], st: "dim" },
+          { cells: ["D8:BB:7E (PC B)", "Port 2"], st: "match", badge: "✓ HIT" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 6, L: 2, ts: [185],
+    t: "Unicast, broadcast & multicast",
+    prob: "Networks need flexible delivery modes beyond just 1-to-1 messaging.",
+    sol: "The Destination MAC decides: Unicast (one MAC), Broadcast (FF:FF:FF:FF:FF:FF = everyone), or Multicast (01:00:5E... = subscribed group).",
+    ana: "Unicast = private DM. Broadcast = shouting on a megaphone. Multicast = team group chat.",
+    k: "Broadcasts interrupt every device on the LAN, so too many slow down the network.",
+    m: "Switches inspect the Destination MAC: specific MAC goes out 1 port, all-F's floods every port, and multicast MACs go only to group members.",
+    bridge: "Our wired switch LAN works great, but how do wireless Wi-Fi phones enter this wired LAN?",
+    deep: tbl(
+      ["Mode", "Destination MAC", "Who Receives It", "Real-World Example"],
+      [
+        ["Unicast", "Specific MAC (D8:BB:7E)", "1 single device", "Browsing a website"],
+        ["Broadcast", "FF:FF:FF:FF:FF:FF", "Every device in LAN", "ARP 'Who has this IP?'"],
+        ["Multicast", "01:00:5E:xx:xx:xx", "Subscribed group only", "Live IPTV / mDNS"]
+      ]
+    ),
+    nodes: [
+      { label: "Switch", sub: "L2 Forwarder", x: 340, y: 52, type: "sw" },
+      { label: "Source", sub: "3C:22:E4", x: 95, y: 192, type: "pc" },
+      { label: "D1 (Grp M)", sub: "D8:BB:7E", x: 258, y: 192, type: "pc" },
+      { label: "D2", sub: "70:2C:B6", x: 422, y: 192, type: "pc" },
+      { label: "D3 (Grp M)", sub: "A4:5E:09", x: 585, y: 192, type: "pc" }
+    ],
+    links: [{ a: 1, b: 0 }, { a: 2, b: 0 }, { a: 3, b: 0 }, { a: 4, b: 0 }],
+    steps: [
+      {
+        from: 1, to: 0, pill: "UNICAST", ptype: "norm",
+        cap: "Unicast: Destination MAC is specifically D1 (D8:BB:7E).",
+        headers: [{ layer: "L2", chips: [{ k: "Dst MAC", v: "D8:BB:7E", st: "new" }, { k: "Mode", v: "1-to-1 Unicast" }] }],
+        table: { title: "Delivery Mode", cols: ["Mode", "Recipients"], rows: [
+          { cells: ["Unicast", "D1 only"], st: "match", badge: "ACTIVE" },
+          { cells: ["Broadcast", "All (D1, D2, D3)"], st: "dim" },
+          { cells: ["Multicast", "Group M (D1, D3)"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "→ D1 ONLY", ptype: "ok",
+        cap: "Switch forwards the Unicast frame strictly to D1.",
+        headers: [{ layer: "L2", chips: [{ k: "Delivered", v: "D1 only ✓", st: "new" }] }]
+      },
+      {
+        from: 1, to: 0, pill: "BROADCAST", ptype: "bcast",
+        cap: "Broadcast: Destination MAC is FF:FF:FF:FF:FF:FF (all 1s).",
+        headers: [{ layer: "L2", chips: [{ k: "Dst MAC", v: "FF:FF:FF:FF:FF:FF", st: "chg" }, { k: "Mode", v: "1-to-All Broadcast" }] }],
+        table: { title: "Delivery Mode", cols: ["Mode", "Recipients"], rows: [
+          { cells: ["Unicast", "D1 only"], st: "dim" },
+          { cells: ["Broadcast", "All (D1, D2, D3)"], st: "warn", badge: "FLOOD" },
+          { cells: ["Multicast", "Group M (D1, D3)"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: [2, 3, 4], pill: "→ ALL", ptype: "bcast",
+        cap: "Switch floods the Broadcast simultaneously to D1, D2, and D3!",
+        headers: [{ layer: "L2", chips: [{ k: "Delivered", v: "Everyone in LAN", st: "chg" }] }]
+      },
+      {
+        from: 1, to: 0, pill: "MULTICAST", ptype: "tag",
+        cap: "Multicast: Destination MAC starts with 01:00:5E (Group M).",
+        headers: [{ layer: "L2", chips: [{ k: "Dst MAC", v: "01:00:5E:00:00:FB", st: "tag" }, { k: "Mode", v: "1-to-Group" }] }],
+        table: { title: "Delivery Mode", cols: ["Mode", "Recipients"], rows: [
+          { cells: ["Unicast", "D1 only"], st: "dim" },
+          { cells: ["Broadcast", "All (D1, D2, D3)"], st: "dim" },
+          { cells: ["Multicast", "Group M (D1, D3)"], st: "match", badge: "GROUP" }
+        ]}
+      },
+      {
+        from: 0, to: [2, 4], pill: "→ GRP M", ptype: "tag",
+        cap: "Only subscribed group members (D1 and D3) receive the Multicast stream — D2 ignores it!",
+        headers: [{ layer: "L2", chips: [{ k: "Delivered", v: "D1 & D3 only ✓", st: "tag" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 7, L: 2, ts: [286],
+    t: "Access points",
+    prob: "Phones speak wireless Wi-Fi (802.11) frames while office switches only understand wired Ethernet (802.3) cables.",
+    sol: "An Access Point (AP) bridges wireless and wired LANs, converting 802.11 Wi-Fi frames into 802.3 Ethernet frames and back seamlessly.",
+    ana: "A live translator standing between a wireless radio room and a wired office floor.",
+    k: "Access Point = Layer 2 bridge between Wi-Fi and wired Ethernet.",
+    m: "The AP strips the wireless 802.11 header, keeps the exact same Source & Destination MAC addresses, wraps it in a wired 802.3 Ethernet frame, and sends it to the switch.",
+    bridge: "As the office grows — students, staff, and servers on one switch — broadcasts flood everyone and anyone can reach sensitive servers!",
+    deep: tbl(
+      ["Side", "Standard", "Medium", "MAC Addresses"],
+      [
+        ["Phone ↔ AP", "IEEE 802.11 (Wi-Fi)", "Radio Waves", "Preserved end-to-end in LAN"],
+        ["AP ↔ Switch", "IEEE 802.3 (Ethernet)", "Copper Cable", "Preserved end-to-end in LAN"]
+      ]
+    ),
+    nodes: [
+      { label: "Phone", sub: "802.11 Wi-Fi", x: 105, y: 122, type: "ph" },
+      { label: "Access Point", sub: "802.11 ↔ 802.3", x: 340, y: 122, type: "ap" },
+      { label: "Switch", sub: "Wired LAN", x: 575, y: 122, type: "sw" }
+    ],
+    links: [{ a: 0, b: 1, dashed: true, label: "Wireless 802.11" }, { a: 1, b: 2, label: "Wired 802.3" }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "802.11 WIFI", ptype: "tag",
+        cap: "Phone transmits a wireless 802.11 frame over radio waves to the ceiling Access Point.",
+        headers: [{ layer: "L2", chips: [{ k: "Format", v: "802.11 Wi-Fi", st: "tag" }, { k: "Src MAC", v: "Phone" }] }]
+      },
+      {
+        from: 1, to: 1, pill: "CONVERT", ptype: "norm",
+        cap: "Access Point strips the wireless header and re-wraps the payload into a wired 802.3 Ethernet frame.",
+        headers: [{ layer: "Bridge", chips: [{ k: "Action", v: "802.11 → 802.3", st: "chg" }, { k: "MACs", v: "Unchanged ✓", st: "lock" }] }]
+      },
+      {
+        from: 1, to: 2, pill: "802.3 ETH", ptype: "ok",
+        cap: "Wired Ethernet frame glides down the copper cable into the office Switch!",
+        headers: [{ layer: "L2", chips: [{ k: "Format", v: "802.3 Ethernet", st: "new" }, { k: "Medium", v: "Copper LAN" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 8, L: 2, ts: [311],
+    t: "VLANs",
+    prob: "One flat switch puts every department in the same noisy broadcast domain and security zone, while buying separate physical switches for each team is costly.",
+    sol: "VLANs logically slice ONE physical switch into isolated Virtual LANs — each with its own broadcast domain and MAC table. Crossing VLANs requires a Router.",
+    ana: "Building soundproof walls inside one large office building so teams don't overhear each other.",
+    k: "VLANs isolate broadcasts and boost security without buying extra switches.",
+    m: "Each switch port is assigned a VLAN ID (e.g., VLAN 10 or VLAN 20). Frames stay strictly inside their VLAN; inter-VLAN traffic must go to Layer 3.",
+    bridge: "Now Floor 1 and Floor 2 both have VLAN 10 & VLAN 20 — must we pull a separate cable between switches for every single VLAN?",
+    deep: tbl(
+      ["Approach", "Cost", "Broadcast Isolation", "Cross-Group Traffic"],
+      [
+        ["1 Flat Switch", "Low", "None (everyone hears all broadcasts)", "Direct (less secure)"],
+        ["Multiple Switches", "High", "Physical isolation", "Needs Router"],
+        ["1 Switch + VLANs", "Low", "Full logical isolation per VLAN", "Needs Router (secure)"]
+      ]
+    ),
+    zones: [
+      { x: 26, y: 20, w: 196, h: 206, label: "VLAN 10 · Students (Blue)", color: "#38bdf8" },
+      { x: 470, y: 58, w: 184, h: 130, label: "VLAN 20 · Staff (Purple)", color: "#a78bfa" }
+    ],
+    nodes: [
+      { label: "PC 1 (P1)", sub: "VLAN 10", x: 122, y: 74, type: "pc" },
+      { label: "PC 2 (P2)", sub: "VLAN 10", x: 122, y: 176, type: "pc" },
+      { label: "Switch", sub: "VLAN-Aware", x: 344, y: 124, type: "sw" },
+      { label: "PC 3 (P3)", sub: "VLAN 20", x: 562, y: 124, type: "pc" }
+    ],
+    links: [{ a: 0, b: 2 }, { a: 1, b: 2 }, { a: 2, b: 3 }],
+    steps: [
+      {
+        from: 0, to: 2, pill: "BCAST V10", ptype: "bcast",
+        cap: "PC 1 (Port 1, VLAN 10) sends a broadcast frame into the Switch.",
+        headers: [{ layer: "L2 VLAN", chips: [{ k: "Port", v: "P1 → VLAN 10", st: "tag" }, { k: "Dst", v: "FF:FF:FF:FF:FF:FF" }] }],
+        table: { title: "Switch VLAN Port Map", cols: ["Port", "Host", "VLAN"], rows: [
+          { cells: ["Port 1", "PC 1", "VLAN 10"], st: "match", badge: "SRC" },
+          { cells: ["Port 2", "PC 2", "VLAN 10"], st: "dim" },
+          { cells: ["Port 3", "PC 3", "VLAN 20"], st: "dim" }
+        ]}
+      },
+      {
+        from: 2, to: 1, pill: "→ V10 ONLY", ptype: "ok",
+        cap: "Switch floods the broadcast ONLY to Port 2 (same VLAN 10). PC 3 in VLAN 20 is completely shielded!",
+        headers: [{ layer: "Switch", chips: [{ k: "Action", v: "Contained in VLAN 10 ✓", st: "new" }] }],
+        table: { title: "Switch VLAN Port Map", cols: ["Port", "Host", "VLAN"], rows: [
+          { cells: ["Port 1", "PC 1", "VLAN 10"], st: "dim" },
+          { cells: ["Port 2", "PC 2", "VLAN 10"], st: "new", badge: "DELIVERED" },
+          { cells: ["Port 3", "PC 3", "VLAN 20"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "V10 → V20?", ptype: "norm",
+        cap: "PC 1 (VLAN 10) tries to send a frame directly to PC 3 (VLAN 20).",
+        headers: [{ layer: "L2 VLAN", chips: [{ k: "Src VLAN", v: "10" }, { k: "Dst VLAN", v: "20 (Mismatch)", st: "bad" }] }],
+        table: { title: "Switch VLAN Port Map", cols: ["Port", "Host", "VLAN"], rows: [
+          { cells: ["Port 1", "PC 1", "VLAN 10"], st: "match" },
+          { cells: ["Port 2", "PC 2", "VLAN 10"], st: "dim" },
+          { cells: ["Port 3", "PC 3", "VLAN 20"], st: "deny", badge: "ISOLATED" }
+        ]}
+      },
+      {
+        from: 2, to: 3, pill: "BLOCKED", ptype: "bad",
+        cap: "Blocked! Switches never cross VLAN boundaries — a Layer 3 Router is required to route between VLANs.",
+        headers: [{ layer: "Switch", chips: [{ k: "Decision", v: "DROP (Needs Router)", st: "bad" }] }],
+        table: { title: "Switch VLAN Port Map", cols: ["Port", "Host", "VLAN"], rows: [
+          { cells: ["Port 1", "PC 1", "VLAN 10"], st: "dim" },
+          { cells: ["Port 2", "PC 2", "VLAN 10"], st: "dim" },
+          { cells: ["Port 3", "PC 3", "VLAN 20"], st: "deny", badge: "✕ BLOCKED" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 9, L: 2, ts: [360],
+    t: "Trunks",
+    prob: "Running a dedicated cable per VLAN between Floor 1 and Floor 2 switches wastes ports and cabling.",
+    sol: "A Trunk link carries multiple VLANs over ONE shared cable by stamping a 4-byte 802.1Q VLAN tag onto each frame and stripping it on arrival.",
+    ana: "Putting color-coded luggage tags on bags so they can ride the same conveyor belt and get sorted at the destination.",
+    k: "Trunk = Many VLANs over one cable using 802.1Q tags (VLAN ID 1–4094).",
+    m: "Access ports carry untagged traffic for 1 VLAN. Trunk ports insert a 4-byte 802.1Q tag before crossing the uplink, then the receiving switch reads & strips the tag.",
+    bridge: "Great! What if that one trunk cable snaps? Let's plug in a backup cable between switches — wait, something catastrophic just happened!",
+    deep: tbl(
+      ["Port Mode", "VLANs Carried", "802.1Q Tagging", "Connected To"],
+      [
+        ["Access Port", "1 VLAN only", "Untagged", "PCs, Printers, Servers"],
+        ["Trunk Port", "Multiple VLANs", "4-byte 802.1Q Tag", "Switch-to-Switch or Switch-to-Router"]
+      ]
+    ),
+    nodes: [
+      { label: "PC (V10)", sub: "Untagged", x: 78, y: 68, type: "pc" },
+      { label: "PC (V20)", sub: "Untagged", x: 78, y: 178, type: "pc" },
+      { label: "Switch 1", sub: "Adds 802.1Q", x: 235, y: 122, type: "sw" },
+      { label: "Switch 2", sub: "Strips Tag", x: 445, y: 122, type: "sw" },
+      { label: "Dest V10", sub: "Untagged", x: 602, y: 68, type: "pc" },
+      { label: "Dest V20", sub: "Untagged", x: 602, y: 178, type: "pc" }
+    ],
+    links: [{ a: 0, b: 2 }, { a: 1, b: 2 }, { a: 2, b: 3, label: "802.1Q Trunk (1 Cable)" }, { a: 3, b: 4 }, { a: 3, b: 5 }],
+    steps: [
+      {
+        from: 0, to: 2, pill: "UNTAGGED", ptype: "norm",
+        cap: "PC (VLAN 10) sends a normal untagged frame into Switch 1's Access Port.",
+        headers: [{ layer: "L2 Access", chips: [{ k: "802.1Q Tag", v: "None" }, { k: "VLAN", v: "10" }] }]
+      },
+      {
+        from: 2, to: 3, pill: "TAG: V10", ptype: "tag",
+        cap: "Switch 1 stamps a 4-byte 802.1Q Tag (VLAN 10) onto the frame and sends it across the Trunk.",
+        headers: [{ layer: "L2 Trunk", chips: [{ k: "802.1Q Tag", v: "VLAN 10", st: "tag" }, { k: "Link", v: "Shared Trunk" }] }]
+      },
+      {
+        from: 2, to: 3, pill: "TAG: V20", ptype: "norm",
+        cap: "VLAN 20 traffic gets stamped with Tag 20 and rides the EXACT same trunk cable!",
+        headers: [{ layer: "L2 Trunk", chips: [{ k: "802.1Q Tag", v: "VLAN 20", st: "tag" }, { k: "Link", v: "Same Trunk" }] }]
+      },
+      {
+        from: 3, to: [4, 5], pill: "STRIPPED ✓", ptype: "ok",
+        cap: "Switch 2 reads each tag, strips it off, and delivers each frame cleanly to its matching VLAN port!",
+        headers: [{ layer: "L2 Access", chips: [{ k: "802.1Q Tag", v: "Stripped ✓", st: "new" }, { k: "Sorted", v: "V10 → Top, V20 → Bottom" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 10, L: 2, ts: [375], fx: "loop",
+    t: "Switching loops & broadcast storms",
+    prob: "Plugging in redundant backup cables between switches forms a Layer 2 loop. Because Ethernet frames have NO expiry timer (no TTL), a single broadcast circles forever and multiplies until the entire LAN crashes!",
+    sol: "Understanding why loops are deadly sets up our next hero — Spanning Tree Protocol (STP).",
+    ana: "Holding a microphone too close to a speaker — one tiny sound loops and amplifies into deafening feedback.",
+    k: "Redundancy is essential, but unprotected Layer 2 loops cause catastrophic Broadcast Storms.",
+    m: "Switches flood broadcasts out every port except the incoming one. In a triangle, copies double endlessly (1 → 2 → 4 → 8 → ∞) and MAC tables flap constantly.",
+    bridge: "We desperately need backup cables WITHOUT triggering broadcast storms — how can switches tame loops automatically?",
+    deep: tbl(
+      ["Symptom", "Why It Happens in a Layer 2 Loop"],
+      [
+        ["Broadcast Storm", "Ethernet frames have NO TTL, so broadcasts re-flood forever"],
+        ["MAC Table Instability", "Same Src MAC keeps arriving on different ports (flapping)"],
+        ["100% CPU & Link Saturation", "Legitimate traffic gets completely choked out"]
+      ]
+    ),
+    nodes: [
+      { label: "Switch 1", sub: "Core", x: 340, y: 46, type: "sw" },
+      { label: "Switch 2", sub: "Floor 1", x: 145, y: 192, type: "sw" },
+      { label: "Switch 3", sub: "Floor 2", x: 535, y: 192, type: "sw" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 0, b: 2 }, { a: 1, b: 2 }],
+    steps: [
+      {
+        from: 0, to: [1, 2], pill: "BCAST ×2", ptype: "bcast", fxState: { copies: "STORM FRAMES: 2" },
+        cap: "One Broadcast arrives at Switch 1 and floods down BOTH links to Switch 2 and Switch 3.",
+        headers: [{ layer: "L2 Loop", chips: [{ k: "TTL Expiry", v: "NONE!", st: "bad" }, { k: "Copies", v: "2", st: "chg" }] }],
+        table: { title: "Switch 1 MAC Table", cols: ["Src MAC", "Seen On"], rows: [{ cells: ["3C:22:E4", "Port 1"], st: "new" }] }
+      },
+      {
+        from: 1, to: 2, pill: "LOOP ×4", ptype: "bcast", fxState: { copies: "STORM FRAMES: 4" },
+        extraTravel: [{ from: 2, to: 1, pill: "LOOP ×4", ptype: "bcast" }],
+        cap: "Switch 2 and Switch 3 flood copies across the bottom link in BOTH directions — frames double!",
+        headers: [{ layer: "L2 Loop", chips: [{ k: "Copies", v: "4 (Multiplying!)", st: "chg" }] }],
+        table: { title: "Switch 1 MAC Table", cols: ["Src MAC", "Seen On"], rows: [{ cells: ["3C:22:E4", "Port 2 (Flapped!)"], st: "warn", badge: "FLAP" }] }
+      },
+      {
+        from: 2, to: 0, pill: "LOOP ×16", ptype: "bad", fxState: { copies: "STORM FRAMES: 16" },
+        extraTravel: [{ from: 1, to: 0, pill: "LOOP ×16", ptype: "bad" }],
+        cap: "Frames race right back up to Switch 1 from BOTH sides — which floods them all over again!",
+        headers: [{ layer: "L2 Loop", chips: [{ k: "Copies", v: "16 → 64 → 256...", st: "bad" }, { k: "CPU", v: "99% Overload", st: "bad" }] }],
+        table: { title: "Switch 1 MAC Table", cols: ["Src MAC", "Seen On"], rows: [{ cells: ["3C:22:E4", "P1 ↔ P2 Flapping"], st: "deny", badge: "UNSTABLE" }] }
+      },
+      {
+        from: 0, to: [1, 2], pill: "OVERLOAD!", ptype: "bad", fxState: { copies: "OVERLOAD! ∞" },
+        cap: "BROADCAST STORM! Links saturate at 100% and the entire local network collapses.",
+        headers: [{ layer: "LAN Status", chips: [{ k: "State", v: "CRASHED (Broadcast Storm)", st: "bad" }] }],
+        table: { title: "Switch 1 MAC Table", cols: ["Src MAC", "Seen On"], rows: [{ cells: ["All Ports", "100% Saturated"], st: "deny", badge: "✕ CRASH" }] }
+      }
+    ]
+  },
+
+  {
+    id: 11, L: 2, ts: [437], fx: "stp",
+    t: "Spanning Tree Protocol (STP)",
+    prob: "Redundant switch paths cause infinite broadcast storms.",
+    sol: "STP elects a Root Bridge via BPDUs and logically blocks redundant ports (BLK) to form a loop-free tree — automatically unblocking (FWD) if an active link dies.",
+    ana: "Two bridges over a river: traffic control closes one to prevent gridlock, and reopens it instantly if the first closes.",
+    k: "STP = Keep backup cables for resilience, eliminate Layer 2 loops automatically.",
+    m: "Switches exchange BPDU frames. Lowest Bridge ID becomes Root Bridge. Every other switch keeps its shortest path to Root (FWD) and blocks extra links (BLK).",
+    bridge: "STP stops loops, BUT leaving an expensive backup cable sitting completely idle wastes bandwidth!",
+    deep: tbl(
+      ["STP Port State", "Forwards Data?", "Purpose"],
+      [
+        ["Forwarding (FWD)", "Yes ✓", "Active loop-free path carrying traffic"],
+        ["Blocking (BLK)", "No ✕", "Standby backup path preventing loops (listens for BPDUs)"],
+        ["Learning / Listening", "Transitioning", "Brief convergence state when recovering from a link cut"]
+      ]
+    ),
+    nodes: [
+      { label: "Switch 1 👑", sub: "ROOT BRIDGE", x: 340, y: 46, type: "sw" },
+      { label: "Switch 2", sub: "Floor 1", x: 145, y: 192, type: "sw" },
+      { label: "Switch 3", sub: "Floor 2", x: 535, y: 192, type: "sw" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 0, b: 2 }, { a: 1, b: 2, dashed: true }],
+    steps: [
+      {
+        from: 0, to: [1, 2], pill: "BPDU", ptype: "tag", fxState: { s12: "FWD", s13: "FWD", s23: "BLK", fail: false },
+        cap: "Switches exchange BPDUs. Switch 1 has the lowest Bridge ID and is elected Root Bridge!",
+        headers: [{ layer: "STP", chips: [{ k: "Root Bridge", v: "Switch 1 👑", st: "new" }, { k: "Control", v: "BPDU Election" }] }],
+        table: { title: "STP Link States", cols: ["Link", "State"], rows: [
+          { cells: ["S1 ↔ S2", "Forwarding"], st: "new", badge: "FWD" },
+          { cells: ["S1 ↔ S3", "Forwarding"], st: "new", badge: "FWD" },
+          { cells: ["S2 ↔ S3", "Blocked (Standby)"], st: "warn", badge: "BLK" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "BLK SHIELD", ptype: "bad", fxState: { s12: "FWD", s13: "FWD", s23: "BLK", fail: false },
+        cap: "STP logically BLOCKS the bottom S2–S3 port. Topology is now a loop-free tree — zero storms!",
+        headers: [{ layer: "STP", chips: [{ k: "S2–S3 Port", v: "BLOCKED (No Loop)", st: "chg" }] }],
+        table: { title: "STP Link States", cols: ["Link", "State"], rows: [
+          { cells: ["S1 ↔ S2", "Forwarding"], st: "match" },
+          { cells: ["S1 ↔ S3", "Forwarding"], st: "match" },
+          { cells: ["S2 ↔ S3", "Blocked"], st: "deny", badge: "BLK" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "CABLE CUT!", ptype: "bad", fxState: { s12: "FWD", s13: "DOWN", s23: "BLK", fail: true },
+        cap: "Emergency! The active cable between Switch 1 and Switch 3 snaps!",
+        headers: [{ layer: "STP Event", chips: [{ k: "S1–S3", v: "LINK DOWN ✕", st: "bad" }, { k: "STP", v: "Reconverging..." }] }],
+        table: { title: "STP Link States", cols: ["Link", "State"], rows: [
+          { cells: ["S1 ↔ S2", "Forwarding"], st: "match" },
+          { cells: ["S1 ↔ S3", "FAILED"], st: "deny", badge: "✕ DOWN" },
+          { cells: ["S2 ↔ S3", "Unblocking..."], st: "warn", badge: "WAKE" }
+        ]}
+      },
+      {
+        from: 2, to: 1, pill: "FAILOVER FWD", ptype: "ok", fxState: { s12: "FWD", s13: "DOWN", s23: "FWD", fail: true },
+        cap: "STP automatically flips S2–S3 from BLK → FWD! Traffic smoothly reroutes through Switch 2 to Root.",
+        headers: [{ layer: "STP Event", chips: [{ k: "S2–S3", v: "BLK → FWD ✓", st: "new" }, { k: "LAN", v: "Restored!", st: "new" }] }],
+        table: { title: "STP Link States", cols: ["Link", "State"], rows: [
+          { cells: ["S1 ↔ S2", "Forwarding"], st: "match" },
+          { cells: ["S1 ↔ S3", "FAILED"], st: "dim" },
+          { cells: ["S2 ↔ S3", "Forwarding (Active)"], st: "new", badge: "✓ FWD" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 12, L: 2, ts: [453], fx: "lacp",
+    t: "LACP (link aggregation)",
+    prob: "Busy switch-to-switch uplinks saturate a single 1 Gbps cable while STP blocks extra cables from helping.",
+    sol: "LACP bundles multiple physical cables into ONE logical Port-Channel — STP sees one link, giving combined speed (3×1 Gbps = 3 Gbps) AND instant failover.",
+    ana: "Widening a 1-lane road into a 3-lane expressway — more cars flow at once, and if one lane closes, traffic still moves.",
+    k: "LACP = Multiplied bandwidth + seamless redundancy, with zero STP blocking.",
+    m: "Both switches negotiate via LACP and hash flows (by MAC/IP) across member links so each conversation stays in order while total throughput adds up.",
+    bridge: "Our local LAN is rock-solid — now how do we connect our LAN to another city or the global Internet?",
+    deep: tbl(
+      ["Feature", "STP Alone", "LACP Port-Channel"],
+      [
+        ["Extra Cables", "Blocked (idle until failure)", "All active simultaneously"],
+        ["Bandwidth (3×1G)", "1 Gbps", "3 Gbps combined"],
+        ["Failover", "Seconds to reconverge", "Instant across remaining cables"]
+      ]
+    ),
+    zones: [{ x: 195, y: 54, w: 290, h: 136, label: "Port-Channel 1 · 3 Gbps Bundle (STP sees 1 Link)", color: "#34d399" }],
+    nodes: [
+      { label: "Switch 1", sub: "LACP Active", x: 110, y: 122, type: "sw" },
+      { label: "Switch 2", sub: "LACP Active", x: 570, y: 122, type: "sw" }
+    ],
+    links: [{ a: 0, b: 1, off: -28 }, { a: 0, b: 1, off: 0 }, { a: 0, b: 1, off: 28 }],
+    steps: [
+      {
+        from: 0, to: 1, off: -28, pill: "FLOW 1 (1G)", ptype: "ok", fxState: { dead0: false },
+        extraTravel: [
+          { from: 0, to: 1, off: 0, pill: "FLOW 2 (1G)", ptype: "tag" },
+          { from: 0, to: 1, off: 28, pill: "FLOW 3 (1G)", ptype: "norm" }
+        ],
+        cap: "All 3 cables stream data simultaneously in parallel! STP sees one logical Port-Channel = 3 Gbps total.",
+        headers: [{ layer: "LACP", chips: [{ k: "Bundle", v: "Po1 (3 × 1 Gbps)", st: "new" }, { k: "Throughput", v: "3 Gbps ✓", st: "new" }] }],
+        table: { title: "Port-Channel 1 Members", cols: ["Cable", "Status", "Speed"], rows: [
+          { cells: ["Cable 1", "UP (Flow 1)", "1 Gbps"], st: "new", badge: "UP" },
+          { cells: ["Cable 2", "UP (Flow 2)", "1 Gbps"], st: "new", badge: "UP" },
+          { cells: ["Cable 3", "UP (Flow 3)", "1 Gbps"], st: "new", badge: "UP" }
+        ]}
+      },
+      {
+        from: 0, to: 1, off: 0, pill: "REROUTED ✓", ptype: "tag", fxState: { dead0: true },
+        extraTravel: [{ from: 0, to: 1, off: 28, pill: "FLOW 3 (1G)", ptype: "ok" }],
+        cap: "Cable 1 fails (✕)! LACP seamlessly shifts traffic onto Cables 2 & 3 (2 Gbps) with zero downtime!",
+        headers: [{ layer: "LACP Failover", chips: [{ k: "Cable 1", v: "DOWN ✕", st: "bad" }, { k: "Bundle BW", v: "3G → 2G (Live ✓)", st: "chg" }] }],
+        table: { title: "Port-Channel 1 Members", cols: ["Cable", "Status", "Speed"], rows: [
+          { cells: ["Cable 1", "FAILED", "0 Gbps"], st: "deny", badge: "✕ FAIL" },
+          { cells: ["Cable 2", "UP (Absorbed)", "1 Gbps"], st: "match", badge: "OK" },
+          { cells: ["Cable 3", "UP", "1 Gbps"], st: "match", badge: "OK" }
+        ]}
+      }
+    ]
+  },
+
+  // ===================== ACT III: LAYER 3 NETWORK =====================
+  {
+    id: 13, L: 3, ts: [523, 558],
+    t: "Why MAC addresses aren’t enough",
+    prob: "MAC addresses are flat hardware serial numbers with no location hierarchy — global switches could never store billions of MACs, and broadcasts cannot cross the planet.",
+    sol: "Layer 3 IP addresses add a hierarchical location structure (Network + Host) so Routers can forward packets between networks worldwide.",
+    ana: "MAC finds a person inside your living room; IP finds the right country, city, and street.",
+    k: "MAC = local delivery inside one LAN. IP = hierarchical delivery across the globe.",
+    m: "Routers store one summary entry per IP network instead of every single device on Earth, and they stop Layer 2 broadcasts at the LAN boundary.",
+    bridge: "Looking at an IP address, how does a PC tell which part is the Network and which part is the Host?",
+    deep: tbl(
+      ["Property", "MAC Address (Layer 2)", "IP Address (Layer 3)"],
+      [
+        ["Structure", "Flat (no location info)", "Hierarchical (Network + Host)"],
+        ["Scope", "Local LAN only (hop-by-hop)", "Global / End-to-End"],
+        ["Broadcasts", "Flooded inside LAN", "Stopped at Router boundary"]
+      ]
+    ),
+    nodes: [
+      { label: "Home LAN", sub: "Flat MACs", x: 110, y: 122, type: "pc" },
+      { label: "Router", sub: "L3 Gateway", x: 340, y: 122, type: "rt" },
+      { label: "Internet", sub: "IP Networks", x: 570, y: 122, type: "cl" }
+    ],
+    links: [{ a: 0, b: 1, label: "Local LAN (MAC)" }, { a: 1, b: 2, label: "Global Internet (IP)" }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "LOCAL MAC", ptype: "norm",
+        cap: "Inside the Home LAN, devices talk using flat MAC addresses.",
+        headers: [{ layer: "L2", chips: [{ k: "Scope", v: "Local LAN Only" }] }]
+      },
+      {
+        from: 1, to: 2, pill: "L2 BCAST ✕", ptype: "bad",
+        cap: "Layer 2 broadcasts stop dead at the Router — they never flood the Internet!",
+        headers: [{ layer: "Router", chips: [{ k: "L2 Broadcast", v: "Blocked at Gateway", st: "bad" }] }]
+      },
+      {
+        from: 1, to: 2, pill: "IP PACKET", ptype: "ok",
+        cap: "Beyond the Router, hierarchical IP addresses guide packets cleanly across global networks!",
+        headers: [{ layer: "L3 IP", chips: [{ k: "Dst IP", v: "203.0.113.10", st: "new" }, { k: "Routing", v: "By Network Prefix" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 14, L: 3, ts: [641, 653],
+    t: "IP addresses & subnet masks",
+    prob: "Without boundaries, a PC cannot tell if 192.168.1.20 or 10.0.0.5 is in the same LAN or requires a router.",
+    sol: "Subnet Masks (e.g., 255.255.255.0 = /24) use bitwise AND to split Network vs Host — same network goes direct, different network goes to the gateway.",
+    ana: "Comparing area codes: same area code = local call; different area code = route through long-distance.",
+    k: "Subnet Mask decides: Local Delivery or Send to Default Gateway.",
+    m: "Device calculates (My IP AND Mask) vs (Dest IP AND Mask). A /24 has 256 addresses (254 usable hosts; .0 is network, .255 is broadcast).",
+    bridge: "PC A now knows 192.168.1.20 is local, BUT Layer 2 still refuses to send an Ethernet frame without its hardware MAC address!",
+    deep: tbl(
+      ["CIDR", "Subnet Mask", "Total IPs", "Usable Hosts"],
+      [
+        ["/24", "255.255.255.0", "256", "254 (most common LAN)"],
+        ["/16", "255.255.0.0", "65,536", "65,534"],
+        ["/8", "255.0.0.0", "16.7 Million", "16,777,214"]
+      ]
+    ),
+    nodes: [
+      { label: "My PC", sub: "192.168.1.10 /24", x: 115, y: 122, type: "pc" },
+      { label: "Local PC", sub: "192.168.1.20", x: 550, y: 62, type: "pc" },
+      { label: "Remote Host", sub: "10.0.0.5", x: 550, y: 184, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1, label: "Same /24 Network" }, { a: 0, b: 2, dashed: true, label: "Different Network" }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "SAME NET ✓", ptype: "ok",
+        cap: "192.168.1.20 AND 255.255.255.0 = 192.168.1.0 → Matches our network! Send directly on LAN.",
+        headers: [{ layer: "Subnet Check", chips: [{ k: "Mask", v: "255.255.255.0 (/24)" }, { k: "Result", v: "Direct Local ✓", st: "new" }] }],
+        table: { title: "Bitwise AND Check", cols: ["IP", "Network ID"], rows: [
+          { cells: ["My PC: 192.168.1.10", "192.168.1.0"], st: "match" },
+          { cells: ["Dest:  192.168.1.20", "192.168.1.0"], st: "new", badge: "✓ MATCH" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "REMOTE ✕", ptype: "bad",
+        cap: "10.0.0.5 AND 255.255.255.0 = 10.0.0.0 ≠ 192.168.1.0 → Different network! Must send to Default Gateway.",
+        headers: [{ layer: "Subnet Check", chips: [{ k: "Dest Net", v: "10.0.0.0 ≠ 192.168.1.0", st: "bad" }, { k: "Action", v: "Use Router", st: "chg" }] }],
+        table: { title: "Bitwise AND Check", cols: ["IP", "Network ID"], rows: [
+          { cells: ["My PC: 192.168.1.10", "192.168.1.0"], st: "dim" },
+          { cells: ["Dest:  10.0.0.5", "10.0.0.0"], st: "deny", badge: "✕ REMOTE" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 15, L: 3, ts: [678],
+    t: "ARP",
+    prob: "You know the local destination IP (192.168.1.20), NOT the hardware MAC needed to address the Layer 2 frame.",
+    sol: "ARP broadcasts 'Who has 192.168.1.20?' — the owner replies via Unicast with its MAC, which gets saved in the ARP cache.",
+    ana: "Shouting a name in a room ('Who is Alex?') and writing down their seat number when they raise their hand.",
+    k: "ARP = IP → MAC (Broadcast Request, Unicast Reply, then Cached).",
+    m: "ARP works only inside the local LAN. To reach a remote IP, your PC ARPs for the Default Gateway's MAC address instead.",
+    bridge: "That reaches neighbors on our LAN. What happens when we send data to a remote web server across multiple routers?",
+    deep: tbl(
+      ["ARP Step", "Delivery Type", "Content"],
+      [
+        ["1. ARP Request", "Broadcast (FF:FF:FF:FF:FF:FF)", "Who has 192.168.1.20? Tell 192.168.1.10"],
+        ["2. ARP Reply", "Unicast (Direct to requester)", "192.168.1.20 is at D8:BB:7E"],
+        ["3. ARP Cache", "Local Memory (~5 min)", "Saves IP → MAC so next frames skip ARP"]
+      ]
+    ),
+    nodes: [
+      { label: "Switch", sub: "LAN Switch", x: 340, y: 52, type: "sw" },
+      { label: "PC A", sub: "192.168.1.10", x: 120, y: 192, type: "pc" },
+      { label: "PC B", sub: "192.168.1.20", x: 340, y: 192, type: "pc" },
+      { label: "PC C", sub: "192.168.1.30", x: 560, y: 192, type: "pc" }
+    ],
+    links: [{ a: 1, b: 0 }, { a: 2, b: 0 }, { a: 3, b: 0 }],
+    steps: [
+      {
+        from: 1, to: 0, pill: "ARP? .20", ptype: "bcast",
+        cap: "PC A checks its empty ARP cache and broadcasts: 'Who has 192.168.1.20?'",
+        headers: [{ layer: "ARP Request", chips: [{ k: "Dst MAC", v: "FF:FF:FF:FF:FF:FF", st: "chg" }, { k: "Ask", v: "Who has .20?" }] }],
+        table: { title: "PC A's ARP Cache", cols: ["IP Address", "MAC Address"], rows: [{ cells: ["(empty)", "—"], st: "dim" }] }
+      },
+      {
+        from: 0, to: [2, 3], pill: "FLOOD ARP?", ptype: "bcast",
+        cap: "Switch floods the ARP request to everyone. PC C ignores it; PC B recognizes its own IP!",
+        headers: [{ layer: "Switch", chips: [{ k: "Action", v: "Flood Broadcast" }] }]
+      },
+      {
+        from: 2, to: 0, pill: "I'M D8:BB:7E", ptype: "ok",
+        cap: "PC B sends a Unicast ARP Reply directly to PC A: '192.168.1.20 is at D8:BB:7E!'",
+        headers: [{ layer: "ARP Reply", chips: [{ k: "Dst MAC", v: "3C:22:E4 (PC A)", st: "new" }, { k: "MAC", v: "D8:BB:7E", st: "new" }] }]
+      },
+      {
+        from: 0, to: 1, pill: "CACHED ✓", ptype: "ok",
+        cap: "PC A saves 192.168.1.20 → D8:BB:7E in its ARP cache and can now send data frames!",
+        headers: [{ layer: "ARP Cache", chips: [{ k: "Status", v: "Saved in Cache ✓", st: "new" }] }],
+        table: { title: "PC A's ARP Cache", cols: ["IP Address", "MAC Address"], rows: [
+          { cells: ["192.168.1.20", "D8:BB:7E"], st: "new", badge: "NEW ENTRY" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 16, L: 3, ts: [737, 797],
+    t: "Life of a packet, routers & default gateway",
+    prob: "A PC cannot ARP for a faraway server across different networks.",
+    sol: "Send the frame to your Default Gateway's MAC. Each router strips old MACs, checks Destination IP, lowers TTL by 1, and wraps a fresh frame for the next hop.",
+    ana: "A sealed letter (IP) keeps the same final address all trip, while each delivery truck (MAC) changes at every depot.",
+    k: "IP stays the SAME end-to-end. MAC changes at EVERY hop. TTL drops by 1 per router.",
+    m: "When TTL hits 0, the router drops the packet — preventing infinite Layer 3 routing loops.",
+    bridge: "When a router has multiple outgoing links, how does it decide which hop is best?",
+    deep: tbl(
+      ["Hop", "Src/Dst IP (End-to-End)", "Src/Dst MAC (Hop-by-Hop)", "TTL"],
+      [
+        ["PC → Router 1", "192.168.1.10 → 203.0.113.10", "PC → R1 (Default GW)", "64"],
+        ["Router 1 → Router 2", "192.168.1.10 → 203.0.113.10", "R1 → R2 (Rewritten)", "63 (-1)"],
+        ["Router 2 → Server", "192.168.1.10 → 203.0.113.10", "R2 → Server (Rewritten)", "62 (-1)"]
+      ]
+    ),
+    nodes: [
+      { label: "PC", sub: "192.168.1.10", x: 85, y: 122, type: "pc" },
+      { label: "Router 1", sub: "Gateway (R1)", x: 255, y: 122, type: "rt" },
+      { label: "Router 2", sub: "ISP (R2)", x: 425, y: 122, type: "rt" },
+      { label: "Server", sub: "203.0.113.10", x: 595, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 2, b: 3 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "TTL=64 · →R1", ptype: "norm",
+        cap: "Hop 1: Off-network IP → PC addresses the L2 Frame to its Default Gateway (MAC R1).",
+        headers: [
+          { layer: "L3 IP", chips: [{ k: "Src IP", v: "192.168.1.10", st: "lock" }, { k: "Dst IP", v: "203.0.113.10", st: "lock" }, { k: "TTL", v: "64", st: "new" }] },
+          { layer: "L2 MAC", chips: [{ k: "Src", v: "PC", st: "chg" }, { k: "Dst", v: "R1", st: "chg" }] }
+        ]
+      },
+      {
+        from: 1, to: 2, pill: "TTL=63 · →R2", ptype: "tag",
+        cap: "Hop 2: Router 1 keeps IPs LOCKED, lowers TTL to 63, and rewrites MACs to R1 → R2.",
+        headers: [
+          { layer: "L3 IP", chips: [{ k: "Src IP", v: "192.168.1.10", st: "lock" }, { k: "Dst IP", v: "203.0.113.10", st: "lock" }, { k: "TTL", v: "63 (-1)", st: "chg" }] },
+          { layer: "L2 MAC", chips: [{ k: "Src", v: "R1", st: "chg" }, { k: "Dst", v: "R2", st: "chg" }] }
+        ]
+      },
+      {
+        from: 2, to: 3, pill: "TTL=62 · →SRV", ptype: "ok",
+        cap: "Hop 3: Router 2 lowers TTL to 62, rewrites MACs to R2 → Server, and delivers!",
+        headers: [
+          { layer: "L3 IP", chips: [{ k: "Src IP", v: "192.168.1.10", st: "lock" }, { k: "Dst IP", v: "203.0.113.10", st: "lock" }, { k: "TTL", v: "62 (-1)", st: "chg" }] },
+          { layer: "L2 MAC", chips: [{ k: "Src", v: "R2", st: "chg" }, { k: "Dst", v: "Server", st: "chg" }] }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 17, L: 3, ts: [861, 920, 959],
+    t: "Routing tables, static vs dynamic, default route",
+    prob: "Routers need a fast decision map for specific corporate networks AND millions of unknown internet destinations.",
+    sol: "Routing Tables use Longest-Prefix Match (populated by Static routes or Dynamic protocols like OSPF/BGP), plus a Default Route (0.0.0.0/0) as the catch-all exit.",
+    ana: "Highway signs: specific city exits first; if your destination isn't listed, follow 'All Other Destinations → Highway'.",
+    k: "Longest Prefix Match ALWAYS wins (/24 beats /16 beats 0.0.0.0/0).",
+    m: "Static routes are typed manually; Dynamic protocols (OSPF inside orgs, BGP between ISPs) auto-adapt when links fail.",
+    bridge: "Now imagine manually typing an IP, mask, gateway, and DNS on every laptop and phone joining Wi-Fi — chaos!",
+    deep: tbl(
+      ["Method", "How It Learns", "Auto-Heals?", "Used Where"],
+      [
+        ["Static", "Typed manually by admin", "No", "Small networks, Default Route"],
+        ["OSPF (Dynamic)", "Routers share link states", "Yes ✓", "Inside companies & campuses"],
+        ["BGP (Dynamic)", "ISPs exchange global prefixes", "Yes ✓", "The global Internet backbone"]
+      ]
+    ),
+    nodes: [
+      { label: "Source", sub: "Packets", x: 85, y: 122, type: "pc" },
+      { label: "Router", sub: "Longest Match", x: 280, y: 122, type: "rt" },
+      { label: "Net A", sub: "10.1.0.0/16", x: 560, y: 44, type: "box" },
+      { label: "Net B-Sub", sub: "10.2.5.0/24", x: 560, y: 122, type: "box" },
+      { label: "ISP", sub: "0.0.0.0/0", x: 560, y: 198, type: "cl" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 1, b: 3 }, { a: 1, b: 4 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "DST 10.2.5.9", ptype: "norm",
+        cap: "Packet for 10.2.5.9 arrives. It matches BOTH /16 and /24 — Longest Prefix (/24) wins!",
+        headers: [{ layer: "L3", chips: [{ k: "Dst IP", v: "10.2.5.9", st: "new" }] }],
+        table: { title: "Routing Table", cols: ["Prefix", "Next Hop"], rows: [
+          { cells: ["10.1.0.0/16", "Net A"], st: "dim" },
+          { cells: ["10.2.0.0/16", "Net B"], st: "warn", badge: "/16" },
+          { cells: ["10.2.5.0/24", "Net B-Sub"], st: "match", badge: "✓ /24 WINS" },
+          { cells: ["0.0.0.0/0", "ISP"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 3, pill: "/24 MATCH ✓", ptype: "ok",
+        cap: "Forwarded directly to Net B-Sub via the most specific /24 route!",
+        headers: [{ layer: "Decision", chips: [{ k: "Match", v: "10.2.5.0/24", st: "new" }] }]
+      },
+      {
+        from: 0, to: 1, pill: "DST 8.8.8.8", ptype: "norm",
+        cap: "Packet for 8.8.8.8 arrives. No specific internal prefix matches → falls back to Default Route!",
+        headers: [{ layer: "L3", chips: [{ k: "Dst IP", v: "8.8.8.8", st: "new" }] }],
+        table: { title: "Routing Table", cols: ["Prefix", "Next Hop"], rows: [
+          { cells: ["10.1.0.0/16", "Net A"], st: "dim" },
+          { cells: ["10.2.5.0/24", "Net B-Sub"], st: "dim" },
+          { cells: ["0.0.0.0/0", "ISP Default"], st: "match", badge: "✓ DEFAULT" }
+        ]}
+      },
+      {
+        from: 1, to: 4, pill: "0.0.0.0/0 → ISP", ptype: "tag",
+        cap: "Router sends 8.8.8.8 out the Default Route (0.0.0.0/0) to the ISP!",
+        headers: [{ layer: "Decision", chips: [{ k: "Match", v: "0.0.0.0/0 (Default)", st: "tag" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 18, L: 3, ts: [972],
+    t: "DHCP",
+    prob: "Manual IP setup on every device causes typos, IP collisions, and wasted admin effort.",
+    sol: "DHCP automatically leases IP, Subnet Mask, Default Gateway, and DNS in 4 steps — DORA (Discover, Offer, Request, Acknowledge).",
+    ana: "Checking into a hotel: you ask for a room (Discover), they offer Room 50 (Offer), you accept (Request), they hand you the keycard (Acknowledge).",
+    k: "DHCP = Automatic network configuration. Remember D-O-R-A!",
+    m: "Client starts with 0.0.0.0 and broadcasts Discover to 255.255.255.255. Leases expire and renew automatically.",
+    bridge: "Devices connect effortlessly now — but humans cannot memorize IP addresses like 203.0.113.10 for every website!",
+    deep: tbl(
+      ["DORA Step", "Direction", "Purpose"],
+      [
+        ["D · Discover", "Client → Broadcast", "Any DHCP server here?"],
+        ["O · Offer", "Server → Client", "Here is 192.168.1.50 (24h lease)"],
+        ["R · Request", "Client → Server", "I accept 192.168.1.50!"],
+        ["A · Acknowledge", "Server → Client", "Confirmed! + Mask, Gateway & DNS"]
+      ]
+    ),
+    nodes: [
+      { label: "New Laptop", sub: "DHCP Client", x: 125, y: 122, type: "pc" },
+      { label: "DHCP Server", sub: "192.168.1.1", x: 555, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "D: DISCOVER", ptype: "bcast",
+        cap: "1. DISCOVER (Broadcast): 'Any DHCP server out there? I need an IP!'",
+        headers: [{ layer: "DHCP", chips: [{ k: "Step", v: "1/4 DISCOVER", st: "chg" }, { k: "Src", v: "0.0.0.0" }] }],
+        table: { title: "Laptop Config", cols: ["Field", "Value"], rows: [{ cells: ["IP Address", "(none yet)"], st: "dim" }] }
+      },
+      {
+        from: 1, to: 0, pill: "O: OFFER .50", ptype: "tag",
+        cap: "2. OFFER: Server offers 192.168.1.50 with a 24-hour lease.",
+        headers: [{ layer: "DHCP", chips: [{ k: "Step", v: "2/4 OFFER", st: "tag" }, { k: "IP", v: "192.168.1.50", st: "new" }] }],
+        table: { title: "Laptop Config", cols: ["Field", "Value"], rows: [{ cells: ["IP Address", "192.168.1.50 (Offered)"], st: "warn", badge: "OFFER" }] }
+      },
+      {
+        from: 0, to: 1, pill: "R: REQUEST", ptype: "norm",
+        cap: "3. REQUEST: Laptop accepts and formally requests 192.168.1.50.",
+        headers: [{ layer: "DHCP", chips: [{ k: "Step", v: "3/4 REQUEST", st: "new" }] }]
+      },
+      {
+        from: 1, to: 0, pill: "A: ACK ✓", ptype: "ok",
+        cap: "4. ACKNOWLEDGE: Lease granted! Laptop configures IP, Mask, Gateway, and DNS automatically.",
+        headers: [{ layer: "DHCP", chips: [{ k: "Step", v: "4/4 ACK ✓", st: "new" }, { k: "Lease", v: "24 Hours" }] }],
+        table: { title: "Laptop Config", cols: ["Field", "Value"], rows: [
+          { cells: ["IP / Mask", "192.168.1.50 /24"], st: "new", badge: "✓ SET" },
+          { cells: ["GW & DNS", "192.168.1.1"], st: "new", badge: "✓ SET" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 19, L: 3, ts: [1008],
+    t: "DNS",
+    prob: "Machines route by numeric IPs, while humans remember readable names like example.com.",
+    sol: "DNS acts as the Internet's phonebook, translating domain names to IP addresses (A, AAAA, CNAME, MX) and caching answers by TTL.",
+    ana: "Your phone's Contacts app — you tap 'Mom' and it dials the number for you.",
+    k: "Humans use names, computers use IPs, DNS connects them (and caches answers for speed).",
+    m: "Browser checks local cache → ISP/Router Resolver → Root → TLD (.com) → Authoritative server, then caches the answer for its TTL.",
+    bridge: "Everyone is online now — billions of devices — and IPv4 only has ~4.3 billion addresses! We ran out!",
+    deep: tbl(
+      ["Record", "Translates To", "Example"],
+      [
+        ["A", "IPv4 Address", "example.com → 203.0.113.10"],
+        ["AAAA", "IPv6 Address", "example.com → 2001:db8::1"],
+        ["CNAME", "Domain Alias", "www.example.com → example.com"],
+        ["MX", "Mail Server", "mail.example.com"]
+      ]
+    ),
+    nodes: [
+      { label: "Browser", sub: "Client", x: 100, y: 165, type: "pc" },
+      { label: "DNS Resolver", sub: "UDP :53", x: 340, y: 52, type: "sv" },
+      { label: "Web Server", sub: "203.0.113.10", x: 580, y: 165, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1, dashed: true }, { a: 0, b: 2 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "DNS? example.com", ptype: "tag",
+        cap: "Browser asks DNS Resolver (UDP :53): 'What is the IPv4 (A record) for example.com?'",
+        headers: [{ layer: "DNS Query", chips: [{ k: "Name", v: "example.com", st: "tag" }, { k: "Type", v: "A" }] }],
+        table: { title: "Local DNS Cache", cols: ["Domain", "IP", "TTL"], rows: [{ cells: ["(miss)", "—", "—"], st: "dim" }] }
+      },
+      {
+        from: 1, to: 0, pill: "203.0.113.10", ptype: "ok",
+        cap: "DNS replies 203.0.113.10 (TTL = 300s). Browser caches it so future lookups are instant!",
+        headers: [{ layer: "DNS Answer", chips: [{ k: "IP", v: "203.0.113.10", st: "new" }, { k: "TTL", v: "300 s" }] }],
+        table: { title: "Local DNS Cache", cols: ["Domain", "IP", "TTL"], rows: [
+          { cells: ["example.com", "203.0.113.10", "300 s"], st: "new", badge: "CACHED" }
+        ]}
+      },
+      {
+        from: 0, to: 2, pill: "HTTPS :443", ptype: "norm",
+        cap: "With the IP in hand, Browser connects directly to Web Server 203.0.113.10:443!",
+        headers: [{ layer: "L3/L4", chips: [{ k: "Dst IP", v: "203.0.113.10", st: "lock" }, { k: "Port", v: "443 (HTTPS)", st: "new" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 20, L: 3, ts: [1072],
+    t: "Private IPs & IPv4 exhaustion",
+    prob: "32-bit IPv4 (~4.3 billion addresses) ran out as phones, laptops, and IoT exploded.",
+    sol: "Private IP ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) are reused inside every home/office and blocked on the public Internet, while 128-bit IPv6 solves exhaustion permanently.",
+    ana: "Every office building can have an 'Extension 101' inside because external callers dial the building's main public number.",
+    k: "Private IPs save public IPv4s; 128-bit IPv6 fixes the shortage forever.",
+    m: "ISPs drop private IPs on the public internet, so millions of homes safely reuse 192.168.1.5 without ever colliding.",
+    bridge: "Wait — if private IPs cannot travel on the public Internet, how does your home laptop reach Google?",
+    deep: tbl(
+      ["RFC 1918 Private Range", "CIDR", "Common Use"],
+      [
+        ["10.0.0.0 – 10.255.255.255", "10.0.0.0/8", "Large enterprises & cloud VPCs"],
+        ["172.16.0.0 – 172.31.255.255", "172.16.0.0/12", "Medium orgs & Docker"],
+        ["192.168.0.0 – 192.168.255.255", "192.168.0.0/16", "Home Wi-Fi & small offices"]
+      ]
+    ),
+    nodes: [
+      { label: "Home A", sub: "192.168.1.5", x: 115, y: 66, type: "pc" },
+      { label: "Home B", sub: "192.168.1.5", x: 115, y: 180, type: "pc" },
+      { label: "ISP / Internet", sub: "Public IPs Only", x: 555, y: 122, type: "cl" }
+    ],
+    links: [{ a: 0, b: 2, dashed: true }, { a: 1, b: 2, dashed: true }],
+    steps: [
+      {
+        from: 0, to: 2, pill: "PRIVATE IP ✕", ptype: "bad",
+        cap: "Home A's private IP (192.168.1.5) is dropped at the ISP — private IPs never route on the public Internet!",
+        headers: [{ layer: "L3", chips: [{ k: "Src IP", v: "192.168.1.5 (Private)", st: "bad" }, { k: "ISP", v: "Not Routable", st: "bad" }] }],
+        table: { title: "IPv4 vs IPv6", cols: ["Version", "Bits", "Capacity"], rows: [
+          { cells: ["IPv4", "32-bit", "~4.3 Billion (Full)"], st: "warn" },
+          { cells: ["IPv6", "128-bit", "3.4 × 10³⁸ (Unlimited)"], st: "new" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "REUSE OK!", ptype: "bad",
+        cap: "Home B safely reuses the exact same 192.168.1.5 inside its own LAN — zero conflict!",
+        headers: [{ layer: "L3", chips: [{ k: "Reuse", v: "Safe in every LAN ✓", st: "new" }, { k: "Fix", v: "Needs NAT (Next!)", st: "tag" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 21, L: 3, ts: [1155],
+    t: "NAT & PAT",
+    prob: "Private IPs are unroutable on the Internet, and homes typically get only ONE public IP from their ISP.",
+    sol: "NAT/PAT translates private IP:port pairs to the router's single public IP with unique translated ports, tracking mappings in a NAT table so replies return to the exact device.",
+    ana: "A company receptionist forwarding all outgoing calls from one main phone number and routing callbacks to the right extension.",
+    k: "NAT/PAT lets dozens of private devices share one public IP simultaneously.",
+    m: "Outbound: Router adds a NAT row and rewrites Source IP:Port. Inbound reply: Router looks up the Public Port, rewrites Destination back to the private device, and forwards.",
+    bridge: "Our packet finally arrived at the right server across the planet — but that server runs Web, SSH, and Email at once. Which app should receive it?",
+    deep: tbl(
+      ["Type", "What It Translates", "Benefit"],
+      [
+        ["NAT (1-to-1)", "Private IP ↔ Public IP", "Hides internal addressing"],
+        ["PAT / Overload (Many-to-1)", "Private IP:Port ↔ 1 Public IP:Unique Port", "Entire home/office shares 1 public IP"]
+      ]
+    ),
+    nodes: [
+      { label: "Phone", sub: ".10 :5001", x: 90, y: 66, type: "ph" },
+      { label: "Laptop", sub: ".11 :5001", x: 90, y: 180, type: "pc" },
+      { label: "NAT Router", sub: "203.0.113.7", x: 330, y: 122, type: "rt" },
+      { label: "Web Server", sub: "93.184.216.34", x: 585, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 2 }, { a: 1, b: 2 }, { a: 2, b: 3 }],
+    steps: [
+      {
+        from: 0, to: 2, pill: ".10:5001", ptype: "norm",
+        cap: "Phone sends from 192.168.1.10:5001. Router records a NAT entry mapping it to Public :40001.",
+        headers: [{ layer: "NAT Out", chips: [{ k: "Private", v: "192.168.1.10:5001" }, { k: "Public", v: "203.0.113.7:40001", st: "new" }] }],
+        table: { title: "Router NAT / PAT Table", cols: ["Private IP:Port", "Public IP:Port"], rows: [
+          { cells: ["192.168.1.10:5001", "203.0.113.7:40001"], st: "new", badge: "NEW" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: ".11:5001", ptype: "norm",
+        cap: "Laptop also uses :5001! PAT assigns it unique Public port :40002 so they never collide.",
+        headers: [{ layer: "NAT Out", chips: [{ k: "Private", v: "192.168.1.11:5001" }, { k: "Public", v: "203.0.113.7:40002", st: "new" }] }],
+        table: { title: "Router NAT / PAT Table", cols: ["Private IP:Port", "Public IP:Port"], rows: [
+          { cells: ["192.168.1.10:5001", "203.0.113.7:40001"], st: "dim" },
+          { cells: ["192.168.1.11:5001", "203.0.113.7:40002"], st: "new", badge: "NEW" }
+        ]}
+      },
+      {
+        from: 2, to: 3, pill: "NAT :40001/2", ptype: "tag",
+        cap: "Both packets hit the Web Server using the Router's single public IP 203.0.113.7!",
+        headers: [{ layer: "Rewritten", chips: [{ k: "Src IP", v: "203.0.113.7", st: "chg" }, { k: "Ports", v: ":40001 & :40002", st: "chg" }] }]
+      },
+      {
+        from: 3, to: 2, pill: "REPLY :40001", ptype: "ok",
+        cap: "Server replies to 203.0.113.7:40001. Router looks up :40001 → MATCH!",
+        headers: [{ layer: "NAT In", chips: [{ k: "Lookup", v: ":40001 → Phone ✓", st: "lock" }] }],
+        table: { title: "Router NAT / PAT Table", cols: ["Private IP:Port", "Public IP:Port"], rows: [
+          { cells: ["192.168.1.10:5001", "203.0.113.7:40001"], st: "match", badge: "✓ HIT" },
+          { cells: ["192.168.1.11:5001", "203.0.113.7:40002"], st: "dim" }
+        ]}
+      },
+      {
+        from: 2, to: 0, pill: "→ .10:5001", ptype: "ok",
+        cap: "Router rewrites Destination back to 192.168.1.10:5001 and delivers straight to the Phone!",
+        headers: [{ layer: "Delivered", chips: [{ k: "Dst", v: "192.168.1.10:5001", st: "new" }] }]
+      }
+    ]
+  },
+
+  // ===================== ACT IV: LAYER 4 TRANSPORT =====================
+  {
+    id: 22, L: 4, ts: [1204, 1227],
+    t: "Ports",
+    prob: "An IP address delivers a packet to the right computer, NOT the specific application running on it.",
+    sol: "16-bit Ports (0–65535; e.g., 443 HTTPS, 80 HTTP, 22 SSH, 53 DNS) direct packets to the exact program using the 4-tuple (Src IP:Port, Dst IP:Port).",
+    ana: "IP = apartment building address; Port = specific apartment door number.",
+    k: "IP finds the machine. Port finds the program.",
+    m: "Servers listen on well-known ports while clients pick random ephemeral source ports (49152+), keeping multiple browser tabs completely separate.",
+    bridge: "We reached the app — but networks drop packets! Should a banking page and a live online game handle lost packets the same way?",
+    deep: tbl(
+      ["Port", "Protocol", "Service"],
+      [
+        ["22", "TCP", "SSH (Secure remote terminal)"],
+        ["25", "TCP", "SMTP (Email delivery)"],
+        ["53", "UDP/TCP", "DNS (Name resolution)"],
+        ["80", "TCP", "HTTP (Unencrypted web)"],
+        ["443", "TCP/QUIC", "HTTPS (Encrypted web)"]
+      ]
+    ),
+    nodes: [
+      { label: "Client", sub: "Ephemeral Ports", x: 95, y: 122, type: "pc" },
+      { label: "Server OS", sub: "203.0.113.9", x: 335, y: 122, type: "sv" },
+      { label: "Web App", sub: "Port :443", x: 575, y: 66, type: "box" },
+      { label: "SSH App", sub: "Port :22", x: 575, y: 180, type: "box" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 1, b: 3 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "HTTPS :443", ptype: "norm",
+        cap: "Client sends a packet to Server 203.0.113.9 with Destination Port 443.",
+        headers: [{ layer: "L4 Port", chips: [{ k: "Src Port", v: "52111" }, { k: "Dst Port", v: "443 (HTTPS)", st: "new" }] }],
+        table: { title: "Server Listening Ports", cols: ["Port", "App"], rows: [
+          { cells: ["TCP :443", "Web Server"], st: "match", badge: "✓ MATCH" },
+          { cells: ["TCP :22", "SSH Daemon"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "→ WEB APP", ptype: "ok",
+        cap: "Server OS hands the segment directly to the Web App listening on :443!",
+        headers: [{ layer: "Demux", chips: [{ k: "App", v: "Web Server (:443) ✓", st: "new" }] }]
+      },
+      {
+        from: 0, to: 1, pill: "SSH :22", ptype: "tag",
+        cap: "Another packet hits the exact same IP, this time targeting Port 22 (SSH).",
+        headers: [{ layer: "L4 Port", chips: [{ k: "Src Port", v: "52112" }, { k: "Dst Port", v: "22 (SSH)", st: "tag" }] }],
+        table: { title: "Server Listening Ports", cols: ["Port", "App"], rows: [
+          { cells: ["TCP :443", "Web Server"], st: "dim" },
+          { cells: ["TCP :22", "SSH Daemon"], st: "match", badge: "✓ MATCH" }
+        ]}
+      },
+      {
+        from: 1, to: 3, pill: "→ SSH APP", ptype: "ok",
+        cap: "Server OS routes it cleanly to the SSH App on :22 — zero mix-up!",
+        headers: [{ layer: "Demux", chips: [{ k: "App", v: "SSH Daemon (:22) ✓", st: "new" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 23, L: 4, ts: [1259],
+    t: "TCP vs UDP",
+    prob: "Some apps require 100% lossless ordered delivery, while real-time apps break if they wait for retransmissions.",
+    sol: "TCP establishes a 3-way handshake (SYN → SYN-ACK → ACK), numbers bytes, and resends lost data for reliability; UDP skips handshakes and fires datagrams immediately for minimal latency.",
+    ana: "TCP = registered mail with signature. UDP = tossing postcards — super fast, no receipt.",
+    k: "TCP = Reliable & Ordered (Web, Email, Files). UDP = Fast & Low-Latency (Video calls, Gaming, DNS).",
+    m: "TCP uses a 20-byte header with sequence/ACK numbers and congestion control. UDP uses a tiny 8-byte header with zero retries.",
+    bridge: "Everything flows cleanly now — too cleanly! Unwanted or insecure protocols like Telnet (port 23) can freely hit our servers!",
+    deep: tbl(
+      ["Feature", "TCP", "UDP"],
+      [
+        ["Handshake", "3-Way (SYN → SYN-ACK → ACK)", "None (Connectionless)"],
+        ["Reliability", "Guaranteed (ACKs + Resend)", "Best-effort (No Resend)"],
+        ["Header Size", "20 bytes", "8 bytes"],
+        ["Best For", "HTTPS, SSH, Email, Downloads", "Zoom/Video, Gaming, DNS, VoIP"]
+      ]
+    ),
+    nodes: [
+      { label: "Client", sub: "TCP / UDP", x: 125, y: 122, type: "pc" },
+      { label: "Server", sub: "TCP / UDP", x: 555, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "TCP SYN", ptype: "norm",
+        cap: "TCP 1/3: Client sends SYN (Seq=100) to initiate a reliable connection.",
+        headers: [{ layer: "TCP", chips: [{ k: "Flags", v: "SYN", st: "new" }, { k: "Seq", v: "100" }] }],
+        table: { title: "Transport State", cols: ["Protocol", "Status"], rows: [
+          { cells: ["TCP", "SYN_SENT (1/3)"], st: "match" }, { cells: ["UDP", "Idle"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 0, pill: "SYN-ACK", ptype: "tag",
+        cap: "TCP 2/3: Server replies SYN-ACK (Seq=300, Ack=101) — ready!",
+        headers: [{ layer: "TCP", chips: [{ k: "Flags", v: "SYN-ACK", st: "tag" }, { k: "Ack", v: "101", st: "new" }] }],
+        table: { title: "Transport State", cols: ["Protocol", "Status"], rows: [
+          { cells: ["TCP", "SYN_RCVD (2/3)"], st: "match" }, { cells: ["UDP", "Idle"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 1, pill: "TCP ACK ✓", ptype: "ok",
+        cap: "TCP 3/3: Client sends ACK → ESTABLISHED! Data flows with guaranteed retransmission.",
+        headers: [{ layer: "TCP", chips: [{ k: "Flags", v: "ACK", st: "new" }, { k: "State", v: "ESTABLISHED ✓", st: "new" }] }],
+        table: { title: "Transport State", cols: ["Protocol", "Status"], rows: [
+          { cells: ["TCP", "ESTABLISHED"], st: "new", badge: "RELIABLE" }, { cells: ["UDP", "Idle"], st: "dim" }
+        ]}
+      },
+      {
+        from: 0, to: 1, pill: "UDP BLAST", ptype: "tag",
+        cap: "UDP: No handshake! Datagrams fly immediately for ultra-low latency.",
+        headers: [{ layer: "UDP", chips: [{ k: "Handshake", v: "NONE", st: "tag" }, { k: "Header", v: "8 bytes" }] }],
+        table: { title: "Transport State", cols: ["Protocol", "Status"], rows: [
+          { cells: ["TCP", "Reliable"], st: "dim" }, { cells: ["UDP", "Streaming Fast"], st: "match", badge: "FAST" }
+        ]}
+      },
+      {
+        from: 0, to: 1, pill: "UDP LOST!", ptype: "bad",
+        cap: "A UDP packet drops in transit — nobody resends it, keeping real-time video/games lag-free!",
+        headers: [{ layer: "UDP", chips: [{ k: "Status", v: "DROPPED (No Retry)", st: "bad" }] }],
+        table: { title: "Transport State", cols: ["Protocol", "Status"], rows: [
+          { cells: ["TCP", "Would Resend"], st: "dim" }, { cells: ["UDP", "Lost (No ACK)"], st: "deny", badge: "LOST" }
+        ]}
+      }
+    ]
+  },
+
+  {
+    id: 24, L: 4, ts: [1290],
+    t: "ACLs",
+    prob: "Open routers forward dangerous or unauthorized port traffic (like Telnet :23) directly to internal servers.",
+    sol: "Access Control Lists inspect IP, protocol, and port top-to-bottom (first match wins, implicit 'deny any' at bottom) to permit or drop packets.",
+    ana: "A nightclub bouncer checking a guest list top-to-bottom — if you aren't on it, you're denied.",
+    k: "ACL = Stateless packet filter. Rule order matters, and Implicit Deny Any ends every list!",
+    m: "Standard ACLs check Source IP only; Extended ACLs check Src/Dst IP, Protocol, and Port. Put specific rules first.",
+    bridge: "ACLs filter by static rules, BUT they have no memory — how do we allow replies to OUR outbound web requests while blocking strangers trying to connect inward?",
+    deep: tbl(
+      ["ACL Type", "Matches On", "Rule Evaluation"],
+      [
+        ["Standard ACL", "Source IP only", "Top-to-bottom, first match wins"],
+        ["Extended ACL", "Src/Dst IP + Protocol + Port", "Top-to-bottom, ends with Implicit Deny Any"]
+      ]
+    ),
+    nodes: [
+      { label: "PC", sub: "Client", x: 105, y: 122, type: "pc" },
+      { label: "Router + ACL", sub: "Top → Bottom", x: 340, y: 122, type: "rt" },
+      { label: "Server", sub: "Protected", x: 575, y: 122, type: "sv" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "TCP :443", ptype: "norm",
+        cap: "HTTPS (TCP :443) arrives at Router. ACL checks Rule 1 → MATCH: PERMIT!",
+        headers: [{ layer: "Packet", chips: [{ k: "Proto", v: "TCP" }, { k: "Dst Port", v: "443", st: "new" }] }],
+        table: { title: "ACL Rules (Top → Bottom)", cols: ["#", "Rule", "Action"], rows: [
+          { cells: ["1", "TCP to Server :443", "PERMIT"], st: "new", badge: "✓ MATCH" },
+          { cells: ["2", "TCP to Server :23", "DENY"], st: "dim" },
+          { cells: ["*", "Implicit Deny Any", "DENY"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "PERMIT ✓", ptype: "ok",
+        cap: "Rule 1 matched! Packet is forwarded cleanly to the Server.",
+        headers: [{ layer: "ACL", chips: [{ k: "Result", v: "PERMITTED ✓", st: "new" }] }]
+      },
+      {
+        from: 0, to: 1, pill: "TCP :23", ptype: "norm",
+        cap: "Insecure Telnet (TCP :23) arrives. Skips Rule 1 → matches Rule 2: DENY!",
+        headers: [{ layer: "Packet", chips: [{ k: "Proto", v: "TCP" }, { k: "Dst Port", v: "23 (Telnet)", st: "bad" }] }],
+        table: { title: "ACL Rules (Top → Bottom)", cols: ["#", "Rule", "Action"], rows: [
+          { cells: ["1", "TCP to Server :443", "PERMIT"], st: "dim" },
+          { cells: ["2", "TCP to Server :23", "DENY"], st: "deny", badge: "✕ DENY" },
+          { cells: ["*", "Implicit Deny Any", "DENY"], st: "dim" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "DROPPED ✕", ptype: "bad",
+        cap: "Router drops Telnet immediately! Any unmatched port also hits Implicit Deny Any.",
+        headers: [{ layer: "ACL", chips: [{ k: "Result", v: "DROPPED (Rule 2)", st: "bad" }] }]
+      }
+    ]
+  },
+
+  {
+    id: 25, L: 4, ts: [1317],
+    t: "Firewalls",
+    prob: "Stateless packet filters (ACLs) have no memory — they cannot tell an expected reply apart from an unsolicited outside attack.",
+    sol: "A Stateful Firewall records every outbound session in a live State Table, automatically permitting matching return packets while blocking unrequested inbound connections!",
+    ana: "You order a pizza (outbound) → the security guard lets the delivery driver in. An uninvited stranger shows up → blocked at the gate.",
+    k: "Stateful Firewall = Tracks active connections so only expected return traffic gets back inside.",
+    m: "Outbound request → add State Table row. Inbound packet → matches row = Allow; no match = Drop. Next-Gen Firewalls (NGFW) also inspect apps.",
+    bridge: null,
+    deep: tbl(
+      ["Feature", "Stateless ACL", "Stateful Firewall"],
+      [
+        ["Connection Memory", "None (checks each packet alone)", "Tracks active sessions in State Table"],
+        ["Return Traffic", "Needs manual reverse rules", "Automatically permitted if state matches"],
+        ["Unsolicited Inbound", "Harder to distinguish", "Blocked automatically (no state entry)"]
+      ]
+    ),
+    nodes: [
+      { label: "Inside PC", sub: "192.168.1.10", x: 105, y: 122, type: "pc" },
+      { label: "Firewall", sub: "Stateful Table", x: 340, y: 122, type: "fw" },
+      { label: "Internet", sub: "Web & Attacker", x: 575, y: 122, type: "cl" }
+    ],
+    links: [{ a: 0, b: 1 }, { a: 1, b: 2 }],
+    steps: [
+      {
+        from: 0, to: 1, pill: "OUT :443", ptype: "norm",
+        cap: "Inside PC starts an outbound HTTPS session. Firewall allows it and saves it in its State Table!",
+        headers: [{ layer: "Outbound", chips: [{ k: "Src", v: "PC:51000" }, { k: "Dst", v: "203.0.113.10:443", st: "new" }] }],
+        table: { title: "Firewall State Table", cols: ["Inside", "Outside", "State"], rows: [
+          { cells: ["PC:51000", "203.0.113.10:443", "ACTIVE"], st: "new", badge: "NEW ENTRY" }
+        ]}
+      },
+      {
+        from: 1, to: 2, pill: "TO WEB", ptype: "ok",
+        cap: "Request travels out to the Internet web server.",
+        headers: [{ layer: "Firewall", chips: [{ k: "Status", v: "Session Tracked ✓", st: "new" }] }]
+      },
+      {
+        from: 2, to: 1, pill: "REPLY :443", ptype: "ok",
+        cap: "Web server replies to PC:51000. Firewall checks its State Table → MATCH!",
+        headers: [{ layer: "Inbound", chips: [{ k: "Lookup", v: "State Match ✓", st: "lock" }] }],
+        table: { title: "Firewall State Table", cols: ["Inside", "Outside", "State"], rows: [
+          { cells: ["PC:51000", "203.0.113.10:443", "ACTIVE"], st: "match", badge: "✓ HIT" }
+        ]}
+      },
+      {
+        from: 1, to: 0, pill: "ALLOWED ✓", ptype: "ok",
+        cap: "Expected reply is delivered safely to Inside PC!",
+        headers: [{ layer: "Firewall", chips: [{ k: "Decision", v: "ALLOW ✓", st: "new" }] }]
+      },
+      {
+        from: 2, to: 1, pill: "ATTACK :22", ptype: "bad",
+        cap: "An unrequested attacker (198.51.100.9) probes PC port :22 from outside!",
+        headers: [{ layer: "Inbound", chips: [{ k: "Src", v: "198.51.100.9:4444", st: "bad" }, { k: "Lookup", v: "NO STATE ✗", st: "bad" }] }],
+        table: { title: "Firewall State Table", cols: ["Inside", "Outside", "State"], rows: [
+          { cells: ["PC:51000", "203.0.113.10:443", "ACTIVE"], st: "dim" },
+          { cells: ["PC:22", "198.51.100.9:4444", "NO MATCH"], st: "deny", badge: "✕ DENY" }
+        ]}
+      },
+      {
+        from: 1, to: 0, pill: "BLOCKED ✕", ptype: "bad",
+        cap: "No matching state entry → Firewall drops the attack dead at the perimeter!",
+        headers: [{ layer: "Firewall", chips: [{ k: "Decision", v: "BLOCKED ✕", st: "bad" }] }]
+      }
+    ]
+  }
+];
+
+/* ==================== SVG ICONS ==================== */
+const ICONS = {
+  pc: `<rect class="g" x="-21" y="-16" width="42" height="27" rx="4"/><path class="l" d="M0 11v7M-12 18h24"/>`,
+  ph: `<rect class="g" x="-12" y="-19" width="24" height="38" rx="5"/><path class="l" d="M-4 13h8"/>`,
+  sw: `<rect class="g" x="-26" y="-12" width="52" height="24" rx="4"/><path class="l" d="M-16 5v4M-6 5v4M5 5v4M15 5v4M-15 -3h26m-5 -5l5 5-5 5"/>`,
+  rt: `<rect class="g" x="-24" y="-7" width="48" height="19" rx="5"/><path class="l" d="M-14 -7l-5-13M14 -7l5-13M-11 2h4M-2 2h4M7 2h4"/>`,
+  sv: `<rect class="g" x="-18" y="-20" width="36" height="18" rx="4"/><rect class="g" x="-18" y="1" width="36" height="18" rx="4"/><path class="l" d="M-11 -11h6M-11 10h6"/>`,
+  ap: `<rect class="g" x="-19" y="4" width="38" height="12" rx="4"/><path class="l" d="M-17 -3Q0 -18 17 -3M-9 -8Q0 -14 9 -8"/>`,
+  cl: `<path class="g" d="M-18 13C-30 13-29-4-16-4-13-18 8-19 12-5 26-7 31 13 15 13Z"/>`,
+  fw: `<rect class="g" x="-22" y="-16" width="44" height="32" rx="4"/><path class="l" d="M-22 -6h44M-22 6h44M-7 -16v10M7 -6v12M-7 6v10"/>`
+};
+
+const PILL_COLORS = {
+  norm: "#fbbf24",
+  bcast: "#f97316",
+  tag: "#22d3ee",
+  bad: "#f87171",
+  ok: "#34d399"
+};
+
+/* ==================== RENDER PAGE ==================== */
+const app = document.getElementById("app");
+const mastered = new Set(JSON.parse(localStorage.getItem("cn_story_mastered") || "[]"));
+
+function updateProgress() {
+  const n = mastered.size;
+  document.getElementById("progTxt").textContent = `${n} / ${CHAPTERS.length}`;
+  document.getElementById("progFill").style.width = `${(n / CHAPTERS.length) * 100}%`;
+}
+
+function buildSVG(t) {
+  const fid = `glow-${t.id}`;
+  let inner = `<defs>
+    <filter id="${fid}" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>`;
+
+  if (t.zones) {
+    t.zones.forEach(z => {
+      inner += `<g style="--zc:${z.color}">
+        <rect class="zone-rect" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12"/>
+        <text class="zone-lbl" x="${z.x + 10}" y="${z.y + 15}">${z.label}</text>
+      </g>`;
+    });
+  }
+
+  if (t.fx === "fiber") {
+    inner += `<rect x="130" y="102" width="420" height="40" rx="20" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.6"/>
+      <polyline data-fx="fiberBeam" points="140,122 185,107 230,137 275,107 320,137 365,107 410,137 455,107 500,137 540,122"
+        fill="none" stroke="#67e8f9" stroke-width="2.6" stroke-dasharray="10 8" class="wire-energy" filter="url(#${fid})"/>`;
+  }
+
+  if (t.fx === "wifi") {
+    inner += `<g fill="none" stroke="#38bdf8" opacity="0.45">
+      <path d="M175 88 Q205 126 175 164" stroke-width="2.2"/>
+      <path d="M196 74 Q234 126 196 178" stroke-width="2"/>
+      <path d="M218 62 Q262 126 218 190" stroke-width="1.6" opacity="0.6"/>
+      <path d="M505 88 Q475 126 505 164" stroke-width="2.2"/>
+      <path d="M484 74 Q446 126 484 178" stroke-width="2"/>
+      <path d="M462 62 Q418 126 462 190" stroke-width="1.6" opacity="0.6"/>
+    </g>`;
+  }
+
+  t.links.forEach((lk, idx) => {
+    const A = t.nodes[lk.a], B = t.nodes[lk.b], o = lk.off || 0;
+    inner += `<line class="wire-base${lk.dashed ? " dashed" : ""}" data-lk="${idx}" x1="${A.x}" y1="${A.y + o}" x2="${B.x}" y2="${B.y + o}"/>`;
+    if (lk.label) {
+      const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + o - 10;
+      inner += `<text x="${mx}" y="${my}" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="700">${lk.label}</text>`;
+    }
+  });
+
+  inner += `<g class="energy-layer" filter="url(#${fid})"></g>`;
+
+  if (t.fx === "loop") {
+    inner += `<g class="badge-pill" data-fx="loopBadge" transform="translate(340,130)">
+      <rect x="-74" y="-13" width="148" height="26" fill="#dc2626"/>
+      <text x="0" y="0">STORM FRAMES: 0</text>
+    </g>`;
+  }
+  if (t.fx === "stp") {
+    inner += `
+      <g class="badge-pill" data-fx="s12" transform="translate(228,116)"><rect x="-24" y="-11" width="48" height="22" fill="#059669"/><text x="0" y="0">FWD</text></g>
+      <g class="badge-pill" data-fx="s13" transform="translate(452,116)"><rect x="-24" y="-11" width="48" height="22" fill="#059669"/><text x="0" y="0">FWD</text></g>
+      <g class="badge-pill" data-fx="s23" transform="translate(340,192)"><rect x="-24" y="-11" width="48" height="22" fill="#d97706"/><text x="0" y="0">BLK</text></g>
+    `;
+  }
+  if (t.fx === "lacp") {
+    inner += `<text data-fx="lacpX" x="340" y="94" fill="#f87171" font-size="22" font-weight="900" text-anchor="middle" dominant-baseline="central" style="display:none">✕</text>`;
+  }
+
+  t.nodes.forEach((n, idx) => {
+    if (n.type === "box") {
+      const w = Math.max(n.label.length, (n.sub || "").length) * 7.6 + 28;
+      inner += `<g class="nd box" data-nd="${idx}">
+        <rect class="g" x="${n.x - w / 2}" y="${n.y - 25}" width="${w}" height="50" rx="11"/>
+        <text x="${n.x}" y="${n.y - 6}">${n.label}</text>
+        ${n.sub ? `<text x="${n.x}" y="${n.y + 11}"><tspan class="sub">${n.sub}</tspan></text>` : ""}
+      </g>`;
+    } else {
+      inner += `<g class="nd" data-nd="${idx}">
+        <g transform="translate(${n.x},${n.y})">${ICONS[n.type] || ICONS.pc}</g>
+        <text x="${n.x}" y="${n.y + 30}">${n.label}</text>
+        ${n.sub ? `<text x="${n.x}" y="${n.y + 44}"><tspan class="sub">${n.sub}</tspan></text>` : ""}
+      </g>`;
+    }
+  });
+
+  return `<svg class="stage" viewBox="0 0 680 250" data-fid="${fid}" role="img" aria-label="${t.t} smooth animation">${inner}<g class="fx-layer"></g><g class="pkt-layer"></g></svg>`;
+}
+
+let html = "", lastL = 0;
+CHAPTERS.forEach((t, idx) => {
+  if (t.L !== lastL) {
+    lastL = t.L;
+    const A = ACTS[t.L];
+    html += `<div class="act-banner" id="${A.id}" style="--lc:${A.color}">
+      <div><h2>${A.name}</h2><p>${A.sub}</p></div>
+      <span class="act-badge">${A.tag}</span>
+    </div>`;
+  }
+  const isDone = mastered.has(t.id);
+  const nextCh = CHAPTERS[idx + 1];
+  const act = ACTS[t.L];
+
+  html += `
+  <section class="card" id="ch-${t.id}" data-id="${t.id}" data-search="${(t.t + " " + t.prob + " " + t.sol + " " + t.k + " " + act.name).toLowerCase()}" style="--c:${act.color}">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <div class="ch-meta">
+          <span class="ch-num">Chapter ${t.id} / 25</span>
+          <span class="ts">${t.ts.map(s => `<a href="${VIDEO_URL}&t=${s}s" target="_blank" rel="noopener">▶ ${fmtTime(s)}</a>`).join("")}</span>
+        </div>
+        <h3>${t.t}</h3>
+      </div>
+      <button class="master-btn${isDone ? " done" : ""}" data-master="${t.id}">${isDone ? "✓ Understood" : "○ Mark Understood"}</button>
+    </div>
+
+    <div class="story-strip">
+      <div class="story-box prob"><strong>⚠ The Problem</strong>${t.prob}</div>
+      <div class="story-box sol"><strong>💡 The Breakthrough</strong>${t.sol}<div class="analogy-line"><b>Analogy:</b> ${t.ana}</div></div>
+    </div>
+
+    <div class="stage-wrap">${buildSVG(t)}</div>
+
+    <div class="cap-box">
+      <span class="cap-step">1/${t.steps.length}</span>
+      <span class="cap-text">${t.steps[0].cap}</span>
+    </div>
+
+    <div class="ctrl-bar">
+      <div class="ctrl-btns">
+        <button class="primary" data-act="play">▶ Play</button>
+        <button data-act="prev">◀ Prev</button>
+        <button data-act="next">Next ▶</button>
+        <button data-act="replay">↻ Replay</button>
+        <select data-act="speed" aria-label="Playback speed">
+          <option value="0.6">0.6× Slow</option>
+          <option value="1" selected>1× Normal</option>
+          <option value="1.5">1.5× Fast</option>
+        </select>
+        <button data-act="loop" title="Continuously loop animation">∞ Loop</button>
+      </div>
+      <div class="step-dots">
+        ${t.steps.map((_, i) => `<button class="step-dot" data-step="${i}">${i + 1}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="inspector" hidden></div>
+
+    <div class="takeaway-row">
+      <div class="tk-box"><strong>Core Takeaway</strong>${t.k}</div>
+      <div class="tk-box"><strong>⚙ Under the Hood</strong>${t.m}</div>
+    </div>
+
+    ${t.deep ? `<details class="deep"><summary>📊 Deep Dive &amp; Reference Table</summary><div class="deep-body">${t.deep}</div></details>` : ""}
+
+    ${nextCh ? `
+      <div class="bridge-bar">
+        <span><b>What's the catch? →</b> ${t.bridge}</span>
+        <a class="next-btn" href="#ch-${nextCh.id}">Next: Ch ${nextCh.id} (${nextCh.t}) ↓</a>
+      </div>` : `
+      <div class="finale-box">
+        <h4>🎉 Grand Finale: The Complete 4-Layer Journey!</h4>
+        <div>You just traveled from raw bits on a copper wire all the way to a Stateful Firewall! When you click a link in your browser, all 25 chapters work together in milliseconds:</div>
+        <div class="finale-chain">
+          <span class="finale-chip">DNS → IP</span>
+          <span class="finale-chip">TCP 3-Way Handshake (:443)</span>
+          <span class="finale-chip">Subnet Mask + ARP Gateway</span>
+          <span class="finale-chip">NAT / PAT Public IP</span>
+          <span class="finale-chip">Stateful Firewall Entry</span>
+          <span class="finale-chip">VLAN / Trunk / Switch MAC</span>
+          <span class="finale-chip">Wi-Fi → Copper → Fiber Light!</span>
+        </div>
+      </div>`}
+  </section>`;
+});
+app.innerHTML = html;
+updateProgress();
+
+/* ==================== INSPECTOR RENDERER ==================== */
+function renderInspector(cardEl, step) {
+  const box = cardEl.querySelector(".inspector");
+  if (!step.headers && !step.table) { box.hidden = true; return; }
+  box.hidden = false;
+  let out = "";
+  if (step.headers && step.headers.length) {
+    out += `<div class="panel"><div class="panel-title">Live Packet / Frame Inspector</div>`;
+    step.headers.forEach(grp => {
+      out += `<div class="layer-group"><span class="lg-tag">${grp.layer}</span>`;
+      grp.chips.forEach(ch => {
+        const cls = ch.st ? ` st-${ch.st}` : "";
+        const tag = ch.st === "new" ? "NEW" : ch.st === "chg" ? "CHANGED" : ch.st === "tag" ? "TAGGED" : ch.st === "bad" ? "BLOCKED" : ch.st === "lock" ? "LOCKED" : "";
+        out += `<div class="chip${cls}"><small>${ch.k}${tag ? `<span class="tag-mini">${tag}</span>` : ""}</small><code>${ch.v}</code></div>`;
+      });
+      out += `</div>`;
+    });
+    out += `</div>`;
+  }
+  if (step.table) {
+    const tb = step.table;
+    out += `<div class="panel"><div class="panel-title">${tb.title}</div>
+      <table class="dyn-tbl"><thead><tr>${tb.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+    tb.rows.forEach(r => {
+      const rcls = r.st ? ` class="r-${r.st}"` : "";
+      out += `<tr${rcls}>${r.cells.map((c, ci) => {
+        const b = (ci === r.cells.length - 1 && r.badge) ? `<span class="st-pill ${r.st || "new"}">${r.badge}</span>` : "";
+        return `<td>${c}${b}</td>`;
+      }).join("")}</tr>`;
+    });
+    out += `</tbody></table></div>`;
+  }
+  box.innerHTML = out;
+}
+
+/* ==================== FX UPDATER ==================== */
+function applyFX(svg, t, fxState) {
+  if (!fxState) return;
+  if (t.fx === "loop" && fxState.copies) {
+    const b = svg.querySelector('[data-fx="loopBadge"] text');
+    if (b) b.textContent = fxState.copies;
+  }
+  if (t.fx === "stp") {
+    const setB = (sel, txt, col) => {
+      const g = svg.querySelector(`[data-fx="${sel}"]`);
+      if (!g) return;
+      g.querySelector("rect").setAttribute("fill", col);
+      g.querySelector("text").textContent = txt;
+    };
+    setB("s12", fxState.s12, fxState.s12 === "FWD" ? "#059669" : "#dc2626");
+    setB("s13", fxState.s13, fxState.s13 === "FWD" ? "#059669" : "#dc2626");
+    setB("s23", fxState.s23, fxState.s23 === "FWD" ? "#059669" : "#d97706");
+    const lk1 = svg.querySelector('[data-lk="1"]');
+    if (lk1) lk1.classList.toggle("dead", !!fxState.fail);
+  }
+  if (t.fx === "lacp") {
+    const lk0 = svg.querySelector('[data-lk="0"]');
+    const xEl = svg.querySelector('[data-fx="lacpX"]');
+    if (lk0) lk0.classList.toggle("dead", !!fxState.dead0);
+    if (xEl) xEl.style.display = fxState.dead0 ? "block" : "none";
+  }
+}
+
+/* ==================== 60FPS SMOOTH DATA-TRAVELING ENGINE ==================== */
+const controllers = [];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function createController(cardEl, t) {
+  const svg = cardEl.querySelector("svg.stage");
+  const fid = svg.dataset.fid;
+  const energyLayer = svg.querySelector(".energy-layer");
+  const fxLayer = svg.querySelector(".fx-layer");
+  const pktLayer = svg.querySelector(".pkt-layer");
+  const playBtn = cardEl.querySelector('[data-act="play"]');
+  const loopBtn = cardEl.querySelector('[data-act="loop"]');
+  const speedSel = cardEl.querySelector('[data-act="speed"]');
+  const capStep = cardEl.querySelector(".cap-step");
+  const capText = cardEl.querySelector(".cap-text");
+  const dots = [...cardEl.querySelectorAll(".step-dot")];
+  const nodeEls = [...svg.querySelectorAll(".nd")];
+
+  const state = { idx: 0, playing: false, loop: false, speed: 1, runId: 0 };
+
+  function setPlayUI(p) {
+    state.playing = p;
+    playBtn.textContent = p ? "⏸ Pause" : "▶ Play";
+  }
+
+  function clearLayers() {
+    energyLayer.innerHTML = "";
+    fxLayer.innerHTML = "";
+    pktLayer.innerHTML = "";
+    nodeEls.forEach(n => n.classList.remove("on"));
+  }
+
+  function spawnRing(x, y, color, maxR = 38) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x);
+    c.setAttribute("cy", y);
+    c.setAttribute("r", 8);
+    c.setAttribute("fill", "none");
+    c.setAttribute("stroke", color);
+    c.setAttribute("stroke-width", "2.6");
+    fxLayer.appendChild(c);
+    const t0 = performance.now();
+    const dur = 520;
+    function anim(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      c.setAttribute("r", 8 + (maxR - 8) * p);
+      c.setAttribute("opacity", (1 - p).toFixed(2));
+      if (p < 1) requestAnimationFrame(anim);
+      else c.remove();
+    }
+    requestAnimationFrame(anim);
+  }
+
+  function makeCapsule(label, color) {
+    const g = document.createElementNS(NS, "g");
+    const trail = [];
+    for (let k = 0; k < 5; k++) {
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("r", String(4.8 - k * 0.75));
+      dot.setAttribute("fill", color);
+      dot.setAttribute("opacity", String((0.55 - k * 0.1).toFixed(2)));
+      pktLayer.appendChild(dot);
+      trail.push(dot);
+    }
+    const w = Math.max(58, label.length * 6.8 + 20);
+    const rect = document.createElementNS(NS, "rect");
+    rect.setAttribute("x", -w / 2);
+    rect.setAttribute("y", -12);
+    rect.setAttribute("width", w);
+    rect.setAttribute("height", 24);
+    rect.setAttribute("rx", 12);
+    rect.setAttribute("fill", "#0b1220");
+    rect.setAttribute("stroke", color);
+    rect.setAttribute("stroke-width", "2");
+    rect.setAttribute("filter", `url(#${fid})`);
+
+    const core = document.createElementNS(NS, "circle");
+    core.setAttribute("cx", -w / 2 + 10);
+    core.setAttribute("cy", 0);
+    core.setAttribute("r", 3.5);
+    core.setAttribute("fill", color);
+
+    const txt = document.createElementNS(NS, "text");
+    txt.setAttribute("x", 4);
+    txt.setAttribute("y", 0.5);
+    txt.setAttribute("text-anchor", "middle");
+    txt.setAttribute("dominant-baseline", "central");
+    txt.setAttribute("fill", "#f8fafc");
+    txt.setAttribute("font-size", "9.5");
+    txt.setAttribute("font-weight", "800");
+    txt.setAttribute("font-family", "ui-monospace, monospace");
+    txt.textContent = label;
+
+    g.appendChild(rect);
+    g.appendChild(core);
+    g.appendChild(txt);
+    pktLayer.appendChild(g);
+    return { g, trail };
+  }
+
+  function addEnergyWire(x1, y1, x2, y2, color) {
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("x1", x1); ln.setAttribute("y1", y1);
+    ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+    ln.setAttribute("stroke", color);
+    ln.setAttribute("class", "wire-energy");
+    energyLayer.appendChild(ln);
+  }
+
+  async function runStep(stepIndex, token) {
+    state.idx = stepIndex;
+    const step = t.steps[stepIndex];
+    capStep.textContent = `${stepIndex + 1}/${t.steps.length}`;
+    capText.textContent = step.cap;
+    dots.forEach((d, i) => d.classList.toggle("active", i === stepIndex));
+    renderInspector(cardEl, step);
+    applyFX(svg, t, step.fxState);
+    clearLayers();
+
+    // Build all simultaneous travel vectors
+    const jobs = [];
+    const primaryTargets = [].concat(step.to);
+    primaryTargets.forEach(ti => {
+      jobs.push({
+        from: step.from, to: ti, off: step.off || 0,
+        pill: step.pill || "DATA", ptype: step.ptype || "norm"
+      });
+    });
+    if (step.extraTravel) {
+      step.extraTravel.forEach(ex => {
+        jobs.push({
+          from: ex.from, to: ex.to, off: ex.off || 0,
+          pill: ex.pill || "DATA", ptype: ex.ptype || "norm"
+        });
+      });
+    }
+
+    const actors = jobs.map(j => {
+      const A = t.nodes[j.from], B = t.nodes[j.to];
+      const color = PILL_COLORS[j.ptype] || PILL_COLORS.norm;
+      const isBad = j.ptype === "bad";
+      nodeEls[j.from].classList.add("on");
+      spawnRing(A.x, A.y, color, 34);
+      if (j.from !== j.to) addEnergyWire(A.x, A.y + j.off, B.x, B.y + j.off, color);
+      return {
+        ...j, A, B, color, isBad,
+        stopFrac: isBad ? 0.56 : 1,
+        cap: makeCapsule(j.pill, color)
+      };
+    });
+
+    const dur = reducedMotion ? 16 : 1650 / state.speed;
+    const t0 = performance.now();
+
+    await new Promise(resolve => {
+      function frame(now) {
+        if (token !== state.runId) return resolve();
+        const raw = Math.min((now - t0) / dur, 1);
+        // Smooth cubic ease-in-out
+        const ease = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+        actors.forEach(ac => {
+          const frac = ease * ac.stopFrac;
+          const x = ac.A.x + (ac.B.x - ac.A.x) * frac;
+          const y = ac.A.y + ac.off + (ac.B.y - ac.A.y) * frac;
+          ac.cap.g.setAttribute("transform", `translate(${x},${y})`);
+
+          // Smooth luminous comet trail behind capsule
+          ac.cap.trail.forEach((dot, k) => {
+            const tf = Math.max(0, frac - (k + 1) * 0.032);
+            const tx = ac.A.x + (ac.B.x - ac.A.x) * tf;
+            const ty = ac.A.y + ac.off + (ac.B.y - ac.A.y) * tf;
+            dot.setAttribute("cx", tx);
+            dot.setAttribute("cy", ty);
+          });
+        });
+
+        if (raw < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+
+    if (token !== state.runId) return;
+
+    actors.forEach(ac => {
+      const endX = ac.A.x + (ac.B.x - ac.A.x) * ac.stopFrac;
+      const endY = ac.A.y + ac.off + (ac.B.y - ac.A.y) * ac.stopFrac;
+      if (ac.isBad) {
+        spawnRing(endX, endY, "#f87171", 42);
+        const xBadge = document.createElementNS(NS, "text");
+        xBadge.setAttribute("x", endX);
+        xBadge.setAttribute("y", endY - 22);
+        xBadge.setAttribute("fill", "#f87171");
+        xBadge.setAttribute("font-size", "13");
+        xBadge.setAttribute("font-weight", "900");
+        xBadge.setAttribute("text-anchor", "middle");
+        xBadge.textContent = "✕ DROPPED / BLOCKED";
+        fxLayer.appendChild(xBadge);
+      } else {
+        nodeEls[ac.to].classList.add("on");
+        spawnRing(ac.B.x, ac.B.y, ac.color, 40);
+      }
+    });
+  }
+
+  async function playFrom(startIdx) {
+    const token = ++state.runId;
+    setPlayUI(true);
+    let i = startIdx;
+    while (token === state.runId) {
+      await runStep(i, token);
+      if (token !== state.runId) return;
+      const pauseMs = (reducedMotion ? 900 : 1200) / state.speed;
+      await new Promise(r => setTimeout(r, pauseMs));
+      if (token !== state.runId) return;
+      i++;
+      if (i >= t.steps.length) {
+        if (state.loop) i = 0;
+        else break;
+      }
+    }
+    if (token === state.runId) setPlayUI(false);
+  }
+
+  function jumpTo(i) {
+    const token = ++state.runId;
+    setPlayUI(false);
+    runStep(i, token);
+  }
+
+  function pause() {
+    state.runId++;
+    setPlayUI(false);
+  }
+
+  playBtn.onclick = () => {
+    if (state.playing) pause();
+    else playFrom(state.idx >= t.steps.length - 1 ? 0 : state.idx);
+  };
+  cardEl.querySelector('[data-act="prev"]').onclick = () => jumpTo((state.idx - 1 + t.steps.length) % t.steps.length);
+  cardEl.querySelector('[data-act="next"]').onclick = () => jumpTo((state.idx + 1) % t.steps.length);
+  cardEl.querySelector('[data-act="replay"]').onclick = () => playFrom(0);
+  speedSel.onchange = () => { state.speed = parseFloat(speedSel.value) || 1; };
+  loopBtn.onclick = () => {
+    state.loop = !state.loop;
+    loopBtn.classList.toggle("loop-on", state.loop);
+  };
+  dots.forEach((d, i) => d.onclick = () => jumpTo(i));
+
+  renderInspector(cardEl, t.steps[0]);
+  dots[0].classList.add("active");
+  return { cardEl, playFrom, pause, state };
+}
+
+document.querySelectorAll(".card").forEach((el, i) => {
+  controllers.push(createController(el, CHAPTERS[i]));
+});
+
+/* Auto-play on scroll into view, auto-pause when scrolled away */
+const seenOnce = new WeakSet();
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    const ctrl = controllers.find(c => c.cardEl === entry.target);
+    if (!ctrl) return;
+    if (entry.isIntersecting && !seenOnce.has(entry.target)) {
+      seenOnce.add(entry.target);
+      if (!ctrl.state.playing) ctrl.playFrom(0);
+    } else if (!entry.isIntersecting && ctrl.state.playing) {
+      ctrl.pause();
+    }
+  });
+}, { threshold: 0.4 });
+controllers.forEach(c => io.observe(c.cardEl));
+
+/* ==================== PROGRESS & SEARCH ==================== */
+document.querySelectorAll("[data-master]").forEach(btn => {
+  btn.onclick = () => {
+    const id = Number(btn.dataset.master);
+    if (mastered.has(id)) {
+      mastered.delete(id);
+      btn.classList.remove("done");
+      btn.textContent = "○ Mark Understood";
+    } else {
+      mastered.add(id);
+      btn.classList.add("done");
+      btn.textContent = "✓ Understood";
+    }
+    localStorage.setItem("cn_story_mastered", JSON.stringify([...mastered]));
+    updateProgress();
+  };
+});
+
+const searchInput = document.getElementById("searchInput");
+const emptySearch = document.getElementById("emptySearch");
+searchInput.oninput = () => {
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".card").forEach(card => {
+    const match = !q || card.dataset.search.includes(q);
+    card.classList.toggle("hidden", !match);
+    if (match) visible++;
+  });
+  emptySearch.style.display = visible === 0 ? "block" : "none";
+};
+</script>
+</body>
+</html>
