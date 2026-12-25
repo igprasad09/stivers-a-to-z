@@ -48,8 +48,17 @@ The A2Z DSA Sheet is by Raj Vikramaditya (Striver) and [takeUforward](https://ta
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0001-two-sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0001-two-sum/) | Easy |
+| [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
 ## Hash Table
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0001-two-sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0001-two-sum/) | Easy |
+## Two Pointers
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
+## Sorting
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
 <!---LeetCode Topics End-->
