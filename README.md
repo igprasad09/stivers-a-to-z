@@ -41,3 +41,15 @@ Progress is stored in your browser's `localStorage`, so it survives refreshes an
 ## Credits
 
 The A2Z DSA Sheet is by Raj Vikramaditya (Striver) and [takeUforward](https://takeuforward.org). The question list and links were compiled from the public dataset at [geckguy/striver-a2z-sheet](https://github.com/geckguy/striver-a2z-sheet). This is an unofficial tracker and is not affiliated with takeUforward.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Array
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0001-two-sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0001-two-sum/) | Easy |
+## Hash Table
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0001-two-sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0001-two-sum/) | Easy |
+<!---LeetCode Topics End-->
