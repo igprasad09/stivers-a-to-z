@@ -3,28 +3,29 @@
  * @return {number[][]}
  */
 var threeSum = function(nums) {
-    let map = new Map();
-    for(let i=0; i<nums.length; i++){
-        map.set(nums[i], i);
-    }
-
+    nums.sort((a, b)=> a - b);
+    let temp = [];
     let set = new Set();
-    let ans = [];
     for(let i=0; i<nums.length-2; i++){
-        for(let j=i+1; j<nums.length-1; j++){
-            let requerd = -(nums[i]+nums[j]);
-            if(map.has(requerd)){
-                let k = map.get(requerd)
-                if(k > j ){
-                    let triplet = [nums[i], nums[j], nums[k]].sort().join(",");
-                    if(!set.has(triplet)){
-                        ans.push([nums[i], nums[j], nums[k]])
-                    }
-                    set.add(triplet);
-                }
+        let L = i+1;
+        let R = nums.length-1;
+        while(L < R){
+            let addition = nums[i]+nums[L]+nums[R];
+            if(addition == 0){
+               let arr = [nums[i], nums[L], nums[R]].sort().join(",");
+               if(!set.has(arr)){
+                   temp.push([nums[i], nums[L], nums[R]]);
+               }
+               set.add(arr);
+               L++;
+               R--;
+            }else if(addition < 0){
+                L++;
+            }else{
+                R--;
             }
         }
     }
 
-    return ans;
+    return temp
 };
