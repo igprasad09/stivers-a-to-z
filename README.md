@@ -50,6 +50,7 @@ The A2Z DSA Sheet is by Raj Vikramaditya (Striver) and [takeUforward](https://ta
 | [0001-two-sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0001-two-sum/) | Easy |
 | [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
 | [0018-4sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0018-4sum/) | Medium |
+| [0075-sort-colors](https://github.com/igprasad09/stivers-a-to-z/tree/main/0075-sort-colors/) | Medium |
 ## Hash Table
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -59,9 +60,19 @@ The A2Z DSA Sheet is by Raj Vikramaditya (Striver) and [takeUforward](https://ta
 | ------- | ------- |
 | [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
 | [0018-4sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0018-4sum/) | Medium |
+| [0075-sort-colors](https://github.com/igprasad09/stivers-a-to-z/tree/main/0075-sort-colors/) | Medium |
 ## Sorting
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0015-3sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0015-3sum/) | Medium |
 | [0018-4sum](https://github.com/igprasad09/stivers-a-to-z/tree/main/0018-4sum/) | Medium |
+| [0075-sort-colors](https://github.com/igprasad09/stivers-a-to-z/tree/main/0075-sort-colors/) | Medium |
+## Quicksort
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0075-sort-colors](https://github.com/igprasad09/stivers-a-to-z/tree/main/0075-sort-colors/) | Medium |
+## Bubble Sort
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0075-sort-colors](https://github.com/igprasad09/stivers-a-to-z/tree/main/0075-sort-colors/) | Medium |
 <!---LeetCode Topics End-->
