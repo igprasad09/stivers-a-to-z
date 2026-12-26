@@ -16,5 +16,4 @@ var sortColors = function(nums) {
         }
         i++;
     }
-    return nums
 };
