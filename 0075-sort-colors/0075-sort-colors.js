@@ -3,17 +3,15 @@
  * @return {void} Do not return anything, modify nums in-place instead.
  */
 var sortColors = function(nums) {
-    let i=0;
-    while(i < nums.length-1){
-        let j = i+1;
-        while(j > 0){
-            if(nums[j-1] > nums[j]){
-                [nums[j], nums[j-1]] = [nums[j-1], nums[j]]
-            }else{
-                break;
-            }
+    for(let i = 1; i < nums.length; i++){
+        let key = nums[i];
+        let j = i - 1;
+
+        while(j >= 0 && nums[j] > key){
+            nums[j+1] = nums[j];
             j--;
         }
-        i++;
+
+        nums[j+1] = key;
     }
 };
